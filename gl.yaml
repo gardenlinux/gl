@@ -1,0 +1,5 @@
+cas:
+  backend: LocalFS
+  dir: cas
+builder:
+  packages: pkgs

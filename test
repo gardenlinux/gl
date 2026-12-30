@@ -1,0 +1,96 @@
+#!/bin/bash
+set -euo pipefail
+
+[ "$(uname -s)" = "Linux" ] || {
+  printf "Tests require Linux\n" >&2
+  exit 1
+}
+
+failfast="-failfast"
+cover=false
+for arg in "$@"; do
+  case "$arg" in
+    --ci) failfast="" ;;
+    cover) cover=true ;;
+  esac
+done
+
+if [ "$cover" = true ]; then
+  coverdir=$(mktemp -d)
+  trap 'rm -rf "$coverdir"' EXIT
+
+  # Single run of all packages with coverprofile
+  go test -coverprofile="$coverdir/all.out" -count=1 -timeout 60s ./... >/dev/null 2>&1
+
+  # Run runner-like packages with GOCOVERDIR for subprocess re-execs (runners, pivot helpers)
+  # Pivoted subprocesses can lose access to GOCOVERDIR; suppress the harmless emit warnings.
+  emit_filter='(coverage meta-data|coverage counter data) emit failed'
+
+  go test -c -cover -o "$coverdir/execenv.bin" ./internal/execenv/ 2>/dev/null
+  GOCOVERDIR="$coverdir" "$coverdir/execenv.bin" \
+    -test.count=1 -test.timeout=60s \
+    -test.coverprofile="$coverdir/execenv_parent.out" >/dev/null 2> >(grep -Ev "$emit_filter" >&2)
+
+  go test -c -cover -o "$coverdir/cmd.bin" ./internal/cmd/ 2>/dev/null
+  GOCOVERDIR="$coverdir" "$coverdir/cmd.bin" \
+    -test.count=1 -test.timeout=60s \
+    -test.coverprofile="$coverdir/cmd_parent.out" >/dev/null 2> >(grep -Ev "$emit_filter" >&2)
+
+  go test -c -cover -o "$coverdir/env.bin" ./internal/env/ 2>/dev/null
+  GOCOVERDIR="$coverdir" "$coverdir/env.bin" \
+    -test.count=1 -test.timeout=60s \
+    -test.coverprofile="$coverdir/env_parent.out" >/dev/null 2> >(grep -Ev "$emit_filter" >&2)
+
+  # Merge parent + runner + reexec child profiles
+  go tool covdata textfmt -i="$coverdir" -o "$coverdir/runners.out"
+  { tail -n+2 "$coverdir/execenv_parent.out"; tail -n+2 "$coverdir/cmd_parent.out"; tail -n+2 "$coverdir/env_parent.out"; tail -n+2 "$coverdir/runners.out"; for f in "$coverdir"/Test*.out; do [ -f "$f" ] && tail -n+2 "$f"; done; } \
+    | awk '{ key=$1" "$2; if ($3+0 > m[key]+0) m[key]=$3+0 } END { for (k in m) printf "%s %d\n", k, m[k] }' \
+    | sort > "$coverdir/runners_merged.tmp"
+
+  # Build final profile: all packages with execenv+cmd+env replaced by merged data
+  grep -vE "internal/(execenv|cmd|env)/" "$coverdir/all.out" > "$coverdir/final.tmp"
+  cat "$coverdir/runners_merged.tmp" >> "$coverdir/final.tmp"
+  (head -1 "$coverdir/all.out"; tail -n+2 "$coverdir/final.tmp" | sort) > "$coverdir/final.out"
+
+  # Per-package coverage + total from raw profile
+  awk '
+    NR==1 { next }
+    {
+      pkg = $1
+      sub(/:[0-9].*/, "", pkg)
+      sub(/.*gardenlinux\/gl\//, "", pkg)
+      sub(/\/[^\/]*$/, "", pkg)
+      total[pkg] += $2
+      if ($3 > 0) covered[pkg] += $2
+    }
+    END {
+      all_total = 0; all_covered = 0
+      for (p in total) {
+        printf "pkg %-30s %.1f%% of statements\n", p, covered[p]*100/total[p]
+        all_total += total[p]
+        all_covered += covered[p]
+      }
+      printf "tot %-30s %.1f%% of statements\n", "Total", all_covered*100/all_total
+    }
+  ' "$coverdir/final.out" | sort | sed 's/^pkg //; s/^tot /\n/'
+
+  exit
+fi
+
+raw=$(mktemp)
+trap 'rm -f "$raw"' EXIT
+
+set +e
+go test -json -race -shuffle=on -count=1 -timeout 60s $failfast ./... 2>&1 \
+  | tee "$raw" \
+  | grep --line-buffered -vE '"Action":"build-(output|fail)"' \
+  | go tool gotestfmt
+status=${PIPESTATUS[0]}
+set -e
+
+if grep -q '"Action":"build-fail"' "$raw"; then
+  go test -run='^$' -count=1 ./... 1>/dev/null || true
+  exit 1
+fi
+
+exit "$status"
