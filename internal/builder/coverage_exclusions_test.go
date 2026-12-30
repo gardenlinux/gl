@@ -35,3 +35,11 @@ package builder_test
 //     Runs real dpkg/tar/dpkg-buildpackage inside a pivoted container against a populated rootfs of
 //     real .debs. Not hermetic or fast; exercised by the full build validation, not by ./test. Pure
 //     helpers here (index parsing, profile reading, hashing) remain fair unit-test targets.
+//
+// ROOTFS, NOT AGREED YET:
+//
+//   rootfs.go  every uncovered line returns a wrapped error. TestRootfs_Build runs everything else for real, with small packages and with
+//     the dpkg, sh, and tar of this machine.
+//     - ReachableSet in newRootfs, findCandidates, and findUnlisted only returns errors of its callbacks, and these have none.
+//     - NewResolver only fails for an arch that cannot be parsed, and the closure of the essential packages is part of a closed set.
+//     - The rest needs a mount, a spawn, a command, or a file operation that fails in the middle of the assembly.

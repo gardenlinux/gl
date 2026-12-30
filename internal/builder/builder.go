@@ -1,6 +1,7 @@
 package builder
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -43,15 +44,19 @@ type Builder struct {
 
 	packageBuilds map[string]*debianPackageBuild
 	packages      map[string]*debianPackage
+	providers     map[string][]*debianPackage
+	rootfsPkgs    map[string][]pkgDep
 
 	resolver *builderResolver
 	producer *builderProducer
 }
 
 type builderConfig struct {
-	Packages string `mapstructure:"packages"`
-	Parallel int    `mapstructure:"parallel,omitzero"`
-	TempDir  string `mapstructure:"temp_dir,omitzero"`
+	Packages   string `mapstructure:"packages"`
+	Rootfs     string `mapstructure:"rootfs,omitzero"`
+	RootfsDeps string `mapstructure:"rootfs_deps,omitzero"`
+	Parallel   int    `mapstructure:"parallel,omitzero"`
+	TempDir    string `mapstructure:"temp_dir,omitzero"`
 }
 
 // builderResolver loads the package definitions so the builder can answer artifact lookups.
@@ -73,6 +78,11 @@ func (r *builderResolver) Start(ctx context.Context) error {
 	err := r.builder.loadPackages(ctx)
 	if err != nil {
 		return fmt.Errorf("cannot load packages: %w", err)
+	}
+
+	err = r.builder.loadRootfses()
+	if err != nil {
+		return fmt.Errorf("cannot load rootfs definitions: %w", err)
 	}
 
 	return nil
@@ -187,6 +197,8 @@ func NewBuilder(b *module.Base) *Builder {
 		Base:          b,
 		packageBuilds: make(map[string]*debianPackageBuild),
 		packages:      make(map[string]*debianPackage),
+		providers:     make(map[string][]*debianPackage),
+		rootfsPkgs:    make(map[string][]pkgDep),
 	}
 	builder.resolver = &builderResolver{
 		Base:    module.NewBase(b, true),
@@ -215,6 +227,20 @@ func (b *Builder) Configure(rawCfg map[string]any) error {
 		return fmt.Errorf("cannot determine absolute path for packages: %w", err)
 	}
 
+	if (b.cfg.Rootfs == "") != (b.cfg.RootfsDeps == "") {
+		return errors.New("rootfs and rootfs_deps must both be set or empty")
+	}
+	if b.cfg.Rootfs != "" {
+		b.cfg.Rootfs, err = filepath.Abs(b.cfg.Rootfs)
+		if err != nil {
+			return fmt.Errorf("cannot determine absolute path for rootfs: %w", err)
+		}
+		b.cfg.RootfsDeps, err = filepath.Abs(b.cfg.RootfsDeps)
+		if err != nil {
+			return fmt.Errorf("cannot determine absolute path for rootfs_deps: %w", err)
+		}
+	}
+
 	if b.cfg.Parallel < 0 {
 		return fmt.Errorf("parallel value %d must be >= 0", b.cfg.Parallel)
 	}
@@ -239,7 +265,7 @@ func (b *Builder) Configurables() []module.Configurable {
 
 // Prefixes returns the artifact key prefixes the builder is the origin for.
 func (*Builder) Prefixes() []string {
-	return []string{"pkg:", "deb:"}
+	return []string{"pkg:", "deb:", "rootfs:"}
 }
 
 // Resolver returns the module that loads the package definitions.
@@ -252,11 +278,11 @@ func (b *Builder) Producer() module.Module {
 	return b.producer
 }
 
-// Artifact returns the package build artifact for a pkg:<name>:<arch> key or the package artifact for a deb:<name>:<arch> key.
+// Artifact returns the package build for a pkg:<name>:<arch> key, the package for a deb: key, or the root filesystem for a rootfs: key.
 func (b *Builder) Artifact(key string) (artifact.Artifact, error) {
 	prefix, id, ok := strings.Cut(key, ":")
 	if !ok || strings.Count(id, ":") != 1 {
-		return nil, errors.New("invalid package key: must have the form <prefix>:<name>:<arch>")
+		return nil, errors.New("invalid artifact key: must have the form <prefix>:<name>:<arch>")
 	}
 
 	switch prefix {
@@ -278,8 +304,23 @@ func (b *Builder) Artifact(key string) (artifact.Artifact, error) {
 
 		return pkg, nil
 
+	case "rootfs":
+		name, arch, _ := strings.Cut(id, ":")
+		var pkgs []pkgDep
+		pkgs, ok = b.rootfsPkgs[name]
+		if !ok {
+			return nil, fmt.Errorf("unknown rootfs %q", name)
+		}
+
+		r, err := newRootfs(b, name, arch, pkgs)
+		if err != nil {
+			return nil, fmt.Errorf("invalid rootfs %q: %w", name, err)
+		}
+
+		return r, nil
+
 	default:
-		return nil, fmt.Errorf("invalid package key: unknown prefix %q", prefix)
+		return nil, fmt.Errorf("invalid artifact key: unknown prefix %q", prefix)
 	}
 }
 
@@ -330,7 +371,7 @@ func (b *Builder) loadPackages(ctx context.Context) error {
 			}
 
 			ctrl := filepath.Join(b.cfg.Packages, srcPkg, "src/debian/control")
-			var binPkgs map[string][]string
+			var binPkgs map[string][]debian.BinaryPackage
 			binPkgs, inErr = debian.BinaryPackages(ctrl, arches)
 			if inErr != nil {
 				return nil, fmt.Errorf("cannot get declared binary packages of %q: %w", srcPkg, inErr)
@@ -342,23 +383,28 @@ func (b *Builder) loadPackages(ctx context.Context) error {
 						builder:            b,
 						name:               srcPkg,
 						arch:               arch,
-						declaredBinaryPkgs: pkgs,
+						declaredBinaryPkgs: make([]string, 0, len(pkgs)),
 					}
 					b.packageBuilds[srcPkg+":"+arch] = build
 					buildDeps[build] = deps
 
 					for _, binPkg := range pkgs {
-						existingPkg, ok := b.packages[binPkg+":"+arch]
+						existingPkg, ok := b.packages[binPkg.Name+":"+arch]
 						if ok {
-							return fmt.Errorf("binary package %q is produced by both %q and %q", binPkg+":"+arch, existingPkg.build.name,
-								srcPkg)
+							return fmt.Errorf("binary package %q is produced by both %q and %q", binPkg.Name+":"+arch, existingPkg.build.name, srcPkg)
 						}
 
-						b.packages[binPkg+":"+arch] = &debianPackage{
-							builder: b,
-							name:    binPkg,
-							arch:    arch,
-							build:   build,
+						pkg := &debianPackage{
+							builder:        b,
+							name:           binPkg.Name,
+							arch:           arch,
+							build:          build,
+							runtimeDepends: binPkg.Depends,
+						}
+						b.packages[binPkg.Name+":"+arch] = pkg
+						build.declaredBinaryPkgs = append(build.declaredBinaryPkgs, binPkg.Name)
+						for _, name := range append([]string{binPkg.Name}, binPkg.Provides...) {
+							b.providers[name+":"+arch] = append(b.providers[name+":"+arch], pkg)
 						}
 					}
 				}
@@ -444,4 +490,64 @@ func (*Builder) sourceArches(_ string, candidates []string) ([]string, error) {
 
 func (*Builder) supportedArches() []string {
 	return []string{"amd64", "arm64"}
+}
+
+func (b *Builder) loadRootfses() error {
+	if b.cfg.Rootfs == "" {
+		return nil
+	}
+
+	entries, err := os.ReadDir(b.cfg.Rootfs)
+	if err != nil {
+		return fmt.Errorf("cannot read rootfs directory: %w", err)
+	}
+
+	for _, entry := range entries {
+		name, ok := strings.CutSuffix(entry.Name(), ".yml")
+		if !ok {
+			continue
+		}
+
+		b.rootfsPkgs[name], err = b.readRootfsPackages(name)
+		if err != nil {
+			return fmt.Errorf("cannot get packages of rootfs %q: %w", name, err)
+		}
+	}
+
+	return nil
+}
+
+func (b *Builder) readRootfsPackages(name string) ([]pkgDep, error) {
+	rawRootfs, err := os.ReadFile(filepath.Join(b.cfg.Rootfs, name+".yml"))
+	if err != nil {
+		return nil, fmt.Errorf("cannot read definition: %w", err)
+	}
+
+	var rootfs struct {
+		Packages []string `yaml:"packages"`
+	}
+	dec := yaml.NewDecoder(bytes.NewReader(rawRootfs))
+	dec.KnownFields(true)
+	err = dec.Decode(&rootfs)
+	if err != nil {
+		return nil, fmt.Errorf("cannot parse definition: %w", err)
+	}
+	if len(rootfs.Packages) == 0 {
+		return nil, errors.New("invalid definition: missing packages")
+	}
+
+	pkgs := make([]pkgDep, 0, len(rootfs.Packages))
+	for _, entry := range rootfs.Packages {
+		sourceName, binaryName := b.splitDepEntry(entry)
+		if sourceName == "" || binaryName == "" {
+			return nil, fmt.Errorf("invalid definition: packages entry %q must be in <source>:<binary> format", entry)
+		}
+
+		pkgs = append(pkgs, pkgDep{
+			source: sourceName,
+			binary: binaryName,
+		})
+	}
+
+	return pkgs, nil
 }

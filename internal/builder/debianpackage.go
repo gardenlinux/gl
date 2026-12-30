@@ -10,11 +10,12 @@ import (
 )
 
 type debianPackage struct {
-	builder  *Builder
-	name     string
-	arch     string
-	build    *debianPackageBuild
-	siblings []string
+	builder        *Builder
+	name           string
+	arch           string
+	build          *debianPackageBuild
+	siblings       []string
+	runtimeDepends []string
 }
 
 func (p *debianPackage) Key() string {

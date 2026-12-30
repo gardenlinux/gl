@@ -3,3 +3,5 @@ cas:
   dir: cas
 builder:
   packages: pkgs
+  rootfs: rootfs
+  rootfs_deps: rootfs_deps.yml

@@ -162,7 +162,7 @@ func (*debianPackageBuild) hostArch() string {
 
 func (p *debianPackageBuild) resolveBuildDeps(ctx context.Context, store cas.CAS, pkgDir string, inputs artifact.BlobHashes,
 ) (*debian.Index, error) {
-	localBuildDeps, err := p.buildLocalIndex(ctx, store, inputs)
+	localBuildDeps, err := buildLocalIndex(ctx, store, inputs)
 	if err != nil {
 		return nil, err
 	}
@@ -194,7 +194,7 @@ func (p *debianPackageBuild) resolveBuildDeps(ctx context.Context, store cas.CAS
 	return buildDeps, nil
 }
 
-func (*debianPackageBuild) buildLocalIndex(ctx context.Context, store cas.CAS, inputs artifact.BlobHashes) (*debian.Index, error) {
+func buildLocalIndex(ctx context.Context, store cas.CAS, inputs artifact.BlobHashes) (*debian.Index, error) {
 	localBuildDeps := debian.NewIndex()
 	for name, hash := range inputs {
 		if !strings.HasPrefix(name, "control:") {
@@ -334,7 +334,7 @@ func (p *debianPackageBuild) extractDebs(ctx context.Context, store cas.CAS, env
 	}
 
 	var binPkgs []string
-	binPkgs, err = p.materializeDebs(ctx, store, env, pkgsDir, closure, inputs)
+	binPkgs, err = materializeDebs(ctx, store, env, pkgsDir, closure, inputs)
 	if err != nil {
 		return nil, fmt.Errorf("cannot apply resolved index: %w", err)
 	}
@@ -352,9 +352,7 @@ func (p *debianPackageBuild) extractDebs(ctx context.Context, store cas.CAS, env
 	return binPkgs, nil
 }
 
-func (*debianPackageBuild) materializeDebs(ctx context.Context, store cas.CAS, env execenv.ExecEnv, dir string, closure *debian.Index,
-	inputs artifact.BlobHashes,
-) ([]string, error) {
+func materializeDebs(ctx context.Context, store cas.CAS, env execenv.ExecEnv, dir string, closure *debian.Index, inputs artifact.BlobHashes) ([]string, error) {
 	localFS, ok := store.(cas.LocalFS)
 	pkgs := closure.AllPackages()
 	binPkgs := make([]string, 0, len(pkgs))

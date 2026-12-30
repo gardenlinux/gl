@@ -360,7 +360,7 @@ func TestReadBuildDepends_Malformed(t *testing.T) {
 
 func TestBuilder_Prefixes(t *testing.T) {
 	t.Parallel()
-	require.Equal(t, []string{"pkg:", "deb:"}, new(Builder).Prefixes())
+	require.Equal(t, []string{"pkg:", "deb:", "rootfs:"}, new(Builder).Prefixes())
 }
 
 func TestBuilder_Artifact(t *testing.T) {
@@ -390,10 +390,10 @@ func TestBuilder_ArtifactMalformedKey(t *testing.T) {
 	t.Parallel()
 	b := newTestBuilder(t, t.TempDir())
 
-	for _, key := range []string{"rootfs:glibc:amd64", "pkg:glibc", "pkg:glibc:amd64:extra", "deb:libc6", "glibc"} {
+	for _, key := range []string{"image:glibc:amd64", "pkg:glibc", "pkg:glibc:amd64:extra", "deb:libc6", "glibc"} {
 		_, err := b.Artifact(key)
 		require.Error(t, err, key)
-		require.Contains(t, err.Error(), "invalid package key", key)
+		require.Contains(t, err.Error(), "invalid artifact key", key)
 	}
 }
 

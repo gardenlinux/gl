@@ -175,6 +175,8 @@ func TestConfigKeys(t *testing.T) {
 	require.Equal(t, []string{
 		"builder.packages",
 		"builder.parallel",
+		"builder.rootfs",
+		"builder.rootfs_deps",
 		"builder.temp_dir",
 		"cas.backend",
 		"cas.dir",

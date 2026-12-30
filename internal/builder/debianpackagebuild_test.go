@@ -317,7 +317,7 @@ func TestDebianPackage_LocalIndexFromInputs(t *testing.T) {
 	hash, err := cas.PutFrom(context.Background(), store, strings.NewReader(stampedControl), false)
 	require.NoError(t, err)
 
-	index, err := (&debianPackageBuild{}).buildLocalIndex(context.Background(), store, artifact.BlobHashes{
+	index, err := buildLocalIndex(context.Background(), store, artifact.BlobHashes{
 		"control:libc6-dev": hash,
 	})
 	require.NoError(t, err)
@@ -335,7 +335,7 @@ func TestDebianPackage_LocalIndexIgnoresNonControlInputs(t *testing.T) {
 	debHash, err := cas.PutFrom(context.Background(), store, strings.NewReader("not an index"), false)
 	require.NoError(t, err)
 
-	index, err := (&debianPackageBuild{}).buildLocalIndex(context.Background(), store, artifact.BlobHashes{
+	index, err := buildLocalIndex(context.Background(), store, artifact.BlobHashes{
 		"libc6-dev.deb": debHash,
 	})
 	require.NoError(t, err)
@@ -1012,7 +1012,7 @@ func TestMaterializeDebs_LocalFSBindMounts(t *testing.T) {
 	})
 
 	pkgsDir := t.TempDir()
-	pkgs, err := testPackage(b, "p", resolverArch).materializeDebs(testCtx(t), store, mountNS, pkgsDir, idx, nil)
+	pkgs, err := materializeDebs(testCtx(t), store, mountNS, pkgsDir, idx, nil)
 	require.NoError(t, err)
 	require.ElementsMatch(t, []string{"foo", "bar"}, pkgs)
 
@@ -1036,7 +1036,7 @@ func TestMaterializeDebs_EmptyIndex(t *testing.T) {
 
 	idx, err := debian.LoadIndex(strings.NewReader(""))
 	require.NoError(t, err)
-	pkgs, err := testPackage(b, "p", resolverArch).materializeDebs(testCtx(t), newStore(t), mountNS, t.TempDir(), idx, nil)
+	pkgs, err := materializeDebs(testCtx(t), newStore(t), mountNS, t.TempDir(), idx, nil)
 	require.NoError(t, err)
 	require.Empty(t, pkgs)
 }
@@ -1065,7 +1065,7 @@ func TestMaterializeDebs_RemoteStore(t *testing.T) {
 	idx := makeIndex(t, map[string]string{"foo": seedDeb(t, store, content)})
 
 	pkgsDir := t.TempDir()
-	_, err := testPackage(b, "p", resolverArch).materializeDebs(testCtx(t), store, b.env, pkgsDir, idx, nil)
+	_, err := materializeDebs(testCtx(t), store, b.env, pkgsDir, idx, nil)
 	require.NoError(t, err)
 	got, err := os.ReadFile(filepath.Join(pkgsDir, "foo.deb"))
 	require.NoError(t, err)
@@ -1077,7 +1077,7 @@ func TestMaterializeDebs_MissingBlob(t *testing.T) {
 	b := startedBuilder(t)
 	idx := makeIndex(t, map[string]string{"foo": strings.Repeat("0", 64)})
 
-	_, err := testPackage(b, "p", resolverArch).materializeDebs(testCtx(t), remoteCAS{CAS: newStore(t)}, b.env, t.TempDir(), idx, nil)
+	_, err := materializeDebs(testCtx(t), remoteCAS{CAS: newStore(t)}, b.env, t.TempDir(), idx, nil)
 	require.ErrorContains(t, err, `cannot materialize "foo.deb"`)
 	_, ok := errors.AsType[*cas.NotPresentError](err)
 	require.True(t, ok)
@@ -1094,7 +1094,7 @@ func TestMaterializeDebs_StreamFallback(t *testing.T) {
 	idx := makeIndex(t, map[string]string{"foo": hashFoo})
 
 	pkgsDir := t.TempDir()
-	pkgs, err := testPackage(b, "p", resolverArch).materializeDebs(testCtx(t), store, b.env, pkgsDir, idx, nil)
+	pkgs, err := materializeDebs(testCtx(t), store, b.env, pkgsDir, idx, nil)
 	require.NoError(t, err)
 	require.Equal(t, []string{"foo"}, pkgs)
 
@@ -1115,7 +1115,7 @@ func TestMaterializeDebs_PrefersDeliveredInput(t *testing.T) {
 	inputs := artifact.BlobHashes{"deb:foo": deliveredHash}
 
 	pkgsDir := t.TempDir()
-	pkgs, err := testPackage(b, "p", resolverArch).materializeDebs(testCtx(t), store, b.env, pkgsDir, idx, inputs)
+	pkgs, err := materializeDebs(testCtx(t), store, b.env, pkgsDir, idx, inputs)
 	require.NoError(t, err)
 	require.Equal(t, []string{"foo"}, pkgs)
 
