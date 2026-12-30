@@ -1,0 +1,12 @@
+sources:
+  - name: "libselinux_3.10.orig.tar.gz"
+    hash: "1ef216c5b56fb7e0a51cd2909787a175a17ee391e0467894807873539ebe766b"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libs/libselinux/libselinux_3.10.orig.tar.gz"
+      - "https://snapshot.debian.org/file/9711a28d16d63be78214d2c569970159e9c97e77/libselinux_3.10.orig.tar.gz"
+packaging:
+  name: "libselinux_3.10-1.debian.tar.xz"
+  hash: "64e32e99debda65bb5c4c761961568e7669b65867df266e199788cd4ea61f7dc"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libs/libselinux/libselinux_3.10-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/6f486d97509e83e876dc80e46304437261d95469/libselinux_3.10-1.debian.tar.xz"

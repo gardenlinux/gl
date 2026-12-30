@@ -4,3 +4,9 @@ sources:
     urls:
       - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/diffutils/diffutils_3.12.orig.tar.xz"
       - "https://snapshot.debian.org/file/c2f302726d2709c6881c4657430a671abe5eedfa/diffutils_3.12.orig.tar.xz"
+packaging:
+  name: "diffutils_3.12-1.debian.tar.xz"
+  hash: "ffacb3eb9ad1a8cc90768e13e1d09da1b71cfab3cb99b1e0bd1f0ba26f89dd46"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/diffutils/diffutils_3.12-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/c11ca47d2f438022c26da01631fe762ddd1af9c0/diffutils_3.12-1.debian.tar.xz"

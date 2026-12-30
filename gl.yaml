@@ -5,3 +5,9 @@ builder:
   packages: pkgs
   rootfs: rootfs
   rootfs_deps: rootfs_deps.yml
+debian:
+  archive_url: https://deb.debian.org/debian
+  snapshot_url: https://snapshot.debian.org
+  keyring: /usr/share/keyrings/debian-archive-keyring.gpg
+  suite: testing
+  snapshot: 20260611T120000Z

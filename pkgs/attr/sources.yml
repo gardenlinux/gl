@@ -1,0 +1,12 @@
+sources:
+  - name: "attr_2.5.2.orig.tar.xz"
+    hash: "f2e97b0ab7ce293681ab701915766190d607a1dba7fae8a718138150b700a70b"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/a/attr/attr_2.5.2.orig.tar.xz"
+      - "https://snapshot.debian.org/file/dfced877779583861401389eea82dfeb88cb5d3a/attr_2.5.2.orig.tar.xz"
+packaging:
+  name: "attr_2.5.2-4.debian.tar.xz"
+  hash: "d49f176ceaceb3679141e9bb00a7595848e91b4c4db8682f81a828109ee6e2c7"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/a/attr/attr_2.5.2-4.debian.tar.xz"
+    - "https://snapshot.debian.org/file/7b768faffa2a2b45c802e8bd4dddb8f77e4ab62a/attr_2.5.2-4.debian.tar.xz"

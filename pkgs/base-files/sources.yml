@@ -1,0 +1,6 @@
+packaging:
+  name: "base-files_14.2.tar.xz"
+  hash: "3a4e17a419df523a5ad53d1593b70d242a2163058744aaa69fb505ba2a8fba2e"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/b/base-files/base-files_14.2.tar.xz"
+    - "https://snapshot.debian.org/file/ac3135a9dc3cad5c27a5dedae3adb2111d8dbd76/base-files_14.2.tar.xz"

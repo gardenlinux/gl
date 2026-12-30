@@ -359,7 +359,7 @@ func (r *rootfs) loadTools(ctx context.Context, store cas.CAS, pkgs *debian.Inde
 		return inErr
 	})
 	if err != nil {
-		return nil, fmt.Errorf("cannot get index of temporary tools: %w", err)
+		return nil, fmt.Errorf("cannot get index of temporary tools: %w", explainMissingInput(err))
 	}
 
 	tools := debian.NewIndex()

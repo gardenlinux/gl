@@ -1,0 +1,12 @@
+sources:
+  - name: "systemd_260.1.orig.tar.gz"
+    hash: "11b9821892b75d19af7b21f0f7f4e53636638147faf3e6a4ded78b40cb38993f"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/s/systemd/systemd_260.1.orig.tar.gz"
+      - "https://snapshot.debian.org/file/0143e3df4f736faccb87b33835392b12514a95fd/systemd_260.1.orig.tar.gz"
+packaging:
+  name: "systemd_260.1-1.debian.tar.xz"
+  hash: "eb37d781bfa7e4395df6da4716f1aa31f4b7cfe6f247b0815f5bf178ccd0071e"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/s/systemd/systemd_260.1-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/00cc7e636f7f59efc77303a0b9f5e8e609a0934d/systemd_260.1-1.debian.tar.xz"

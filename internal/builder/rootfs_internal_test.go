@@ -273,6 +273,9 @@ func TestRootfs_ResolvePackages(t *testing.T) {
 
 	_, err = art.Build(testCtx(t), store, inputs)
 	require.ErrorContains(t, err, "cannot get index of temporary tools: ")
+	r.toolsHash = strings.Repeat("0", 64)
+	_, err = r.loadTools(testCtx(t), store, pkgs)
+	require.ErrorContains(t, err, "cannot get index of temporary tools: not present, gl pkg fetch downloads it")
 
 	inputs["control:libc"] = sha1ish
 	_, err = art.Build(testCtx(t), store, inputs)

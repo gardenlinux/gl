@@ -1,0 +1,12 @@
+sources:
+  - name: "gcc-16_16.1.0.orig.tar.gz"
+    hash: "944c5c4c9319fae1cda22e4b4d3c8d3d3b8298e2279e9f47421f4a7af3dcca14"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/gcc-16/gcc-16_16.1.0.orig.tar.gz"
+      - "https://snapshot.debian.org/file/4a759f2314bcc4f6c95869bc2638a854c809ed81/gcc-16_16.1.0.orig.tar.gz"
+packaging:
+  name: "gcc-16_16.1.0-1.debian.tar.xz"
+  hash: "80f9fd09ba1bc6e235a4cc2bc7555c8bef464c5a6ec7cf3c2162e223435a578f"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/gcc-16/gcc-16_16.1.0-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/0ce032d6cbaf3c5b39e25c7824626d96ebdf09c2/gcc-16_16.1.0-1.debian.tar.xz"

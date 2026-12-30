@@ -1,0 +1,12 @@
+sources:
+  - name: "acl_2.3.2.orig.tar.xz"
+    hash: "97203a72cae99ab89a067fe2210c1cbf052bc492b479eca7d226d9830883b0bd"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/a/acl/acl_2.3.2.orig.tar.xz"
+      - "https://snapshot.debian.org/file/2674394a4061791c77d80fd2089a39c3675a5980/acl_2.3.2.orig.tar.xz"
+packaging:
+  name: "acl_2.3.2-3.debian.tar.xz"
+  hash: "a3ae602c78e6c3465560e695242d0a649223ddc90de5dc4c83688106e42ba009"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/a/acl/acl_2.3.2-3.debian.tar.xz"
+    - "https://snapshot.debian.org/file/03f45776fa6e6f77cd9a16d4748777a0c997f599/acl_2.3.2-3.debian.tar.xz"

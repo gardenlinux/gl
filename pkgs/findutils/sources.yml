@@ -4,3 +4,9 @@ sources:
     urls:
       - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/f/findutils/findutils_4.10.0.orig.tar.xz"
       - "https://snapshot.debian.org/file/aa0646445da9aba2ab7823d7298f3a9a40a6b6ad/findutils_4.10.0.orig.tar.xz"
+packaging:
+  name: "findutils_4.10.0-4.debian.tar.xz"
+  hash: "ee434c83525b581e24952540b123fb06a7d154df6eee75548ab9e61df1090de3"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/f/findutils/findutils_4.10.0-4.debian.tar.xz"
+    - "https://snapshot.debian.org/file/8223b709ae3cfb34e754078ccd63a9dabe5b8e8b/findutils_4.10.0-4.debian.tar.xz"

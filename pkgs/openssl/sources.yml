@@ -1,0 +1,12 @@
+sources:
+  - name: "openssl_3.6.2.orig.tar.gz"
+    hash: "aaf51a1fe064384f811daeaeb4ec4dce7340ec8bd893027eee676af31e83a04f"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/o/openssl/openssl_3.6.2.orig.tar.gz"
+      - "https://snapshot.debian.org/file/47596475539bdaf7e67448fae5bcd457d0262520/openssl_3.6.2.orig.tar.gz"
+packaging:
+  name: "openssl_3.6.2-1.debian.tar.xz"
+  hash: "4fa6b0d775292b983fba3e5686c850253fc978e9c07c13efb6bca030ac2e93c3"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/o/openssl/openssl_3.6.2-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/fdd118da0376ccf839ab560bb0b7dbe0e3516648/openssl_3.6.2-1.debian.tar.xz"

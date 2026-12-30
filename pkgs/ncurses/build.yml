@@ -1,0 +1,3 @@
+build_profiles: [nocheck, noudeb, nobiarch]
+build_options: [nocheck]
+depends: [glibc:libc6-dev]

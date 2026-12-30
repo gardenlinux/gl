@@ -181,6 +181,11 @@ func TestConfigKeys(t *testing.T) {
 		"cas.backend",
 		"cas.dir",
 		"cas.id",
+		"debian.archive_url",
+		"debian.keyring",
+		"debian.snapshot",
+		"debian.snapshot_url",
+		"debian.suite",
 	}, keys)
 }
 
@@ -255,4 +260,63 @@ func TestGL_BuildOne_UnknownTargetErrors(t *testing.T) {
 
 	err = g.BuildOne(testCtx(t), "pkg:does-not-exist:amd64", false)
 	require.ErrorContains(t, err, "cannot build")
+}
+
+func debianConfig() map[string]any {
+	return map[string]any{
+		"archive_url":  "http://127.0.0.1:1/debian",
+		"snapshot_url": "http://127.0.0.1:1",
+		"keyring":      "keyring.gpg",
+		"suite":        "testing",
+		"snapshot":     "20260611T120000Z",
+	}
+}
+
+func TestNew_Debian(t *testing.T) {
+	t.Parallel()
+	raw := map[string]any{
+		"cas":     map[string]any{"backend": "LocalFS", "dir": t.TempDir()},
+		"builder": map[string]any{"packages": t.TempDir()},
+		"debian":  debianConfig(),
+	}
+	g, err := gl.New(raw)
+	require.NoError(t, err)
+	require.Len(t, g.Configurables(), 2)
+
+	for key := range debianConfig() {
+		incomplete := debianConfig()
+		delete(incomplete, key)
+		raw["debian"] = incomplete
+		_, err = gl.New(raw)
+		require.ErrorContains(t, err, "cannot configure debian: missing "+key)
+	}
+}
+
+func TestGL_FetchInputs(t *testing.T) {
+	t.Parallel()
+	raw := map[string]any{
+		"cas":     map[string]any{"backend": "LocalFS", "dir": t.TempDir() + "/cas"},
+		"builder": map[string]any{"packages": t.TempDir()},
+	}
+	g, err := gl.New(raw)
+	require.NoError(t, err)
+	require.ErrorContains(t, g.FetchInputs(testCtx(t), nil, []string{"arm64"}), "missing debian in the configuration")
+
+	raw["debian"] = debianConfig()
+	g, err = gl.New(raw)
+	require.NoError(t, err)
+	require.NoError(t, g.FetchInputs(testCtx(t), nil, []string{"arm64"}), "without packages there is nothing to do")
+	require.ErrorContains(t, g.FetchInputs(testCtx(t), []string{"unknown"}, []string{"arm64"}), "cannot fetch inputs: cannot get tools of")
+}
+
+func TestGL_ImportPackagesAndLockTools(t *testing.T) {
+	t.Parallel()
+	g, err := gl.New(map[string]any{
+		"cas":     map[string]any{"backend": "LocalFS", "dir": t.TempDir() + "/cas"},
+		"builder": map[string]any{"packages": t.TempDir()},
+		"debian":  debianConfig(),
+	})
+	require.NoError(t, err)
+	require.ErrorContains(t, g.ImportPackages(testCtx(t), []string{"pkg"}, "", "bad", ""), `cannot import packages: invalid snapshot "bad"`)
+	require.ErrorContains(t, g.LockTools(testCtx(t), []string{"pkg"}, false, []string{"arm64"}, "", "bad"), `cannot lock tools: invalid snapshot "bad"`)
 }

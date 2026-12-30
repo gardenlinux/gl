@@ -1,0 +1,12 @@
+sources:
+  - name: "mawk_1.3.4.20260302.orig.tar.gz"
+    hash: "e2c08a77d0a84a01f9be454d1ca3872d4f103f9ada683d075198b0c6e965633d"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/m/mawk/mawk_1.3.4.20260302.orig.tar.gz"
+      - "https://snapshot.debian.org/file/c4cb759a99623288483d142e8040eb7c08d3f4f8/mawk_1.3.4.20260302.orig.tar.gz"
+packaging:
+  name: "mawk_1.3.4.20260302-1.debian.tar.xz"
+  hash: "0e9a3e00800cb10dab402196b0511ed19a9f626e351b6cc1b807026f3594de62"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/m/mawk/mawk_1.3.4.20260302-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/411fff130ccf7a71865b3f89524306b63b42fe16/mawk_1.3.4.20260302-1.debian.tar.xz"

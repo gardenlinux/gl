@@ -1,0 +1,12 @@
+sources:
+  - name: "glibc_2.42.orig.tar.xz"
+    hash: "69c1e915c8edd75981cbfc6b7654e8fc4e52a48d06b9f706f463492749a9b6fb"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/glibc/glibc_2.42.orig.tar.xz"
+      - "https://snapshot.debian.org/file/a6ea30a2fd9443ed3fce10e20a0169136d2258bc/glibc_2.42.orig.tar.xz"
+packaging:
+  name: "glibc_2.42-16.debian.tar.xz"
+  hash: "26d4e155139d3a38c3151af4d85ad10b23c048c7f4a10befb3a4463d5dfadb75"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/glibc/glibc_2.42-16.debian.tar.xz"
+    - "https://snapshot.debian.org/file/b75d25148cf95dedfafd71f4c6a997d6bed3ac71/glibc_2.42-16.debian.tar.xz"

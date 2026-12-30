@@ -1,0 +1,12 @@
+sources:
+  - name: "ncurses_6.6+20251231.orig.tar.gz"
+    hash: "e280541f4f601b8586bec305976c873fd641607f9bc4254bf661034dcccac4e9"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/n/ncurses/ncurses_6.6+20251231.orig.tar.gz"
+      - "https://snapshot.debian.org/file/e09fef6a97ab679cf950c935f1f6155480e0afb5/ncurses_6.6+20251231.orig.tar.gz"
+packaging:
+  name: "ncurses_6.6+20251231-1.debian.tar.xz"
+  hash: "fd4a1fd7113e034175310bda8f4589854a0f66fe70482a6bd553de73d773303c"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/n/ncurses/ncurses_6.6+20251231-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/f1bf3b13c3ad496af8f2d51f78d0c00004ae5164/ncurses_6.6+20251231-1.debian.tar.xz"

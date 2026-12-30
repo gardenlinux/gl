@@ -1,0 +1,449 @@
+tools:
+    - name: base-files
+      version: "14.2"
+      files:
+        - arch: arm64
+          sha256: 507d871e4bf46a9d2020de6cfcea26d4625b67e124ad236769502e88546415d9
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/b/base-files/base-files_14.2_arm64.deb
+            - https://snapshot.debian.org/file/ac7179a6dd83593b2255b90d4f21587b75c3678b/base-files_14.2_arm64.deb
+    - name: base-passwd
+      version: 3.6.8+b1
+      files:
+        - arch: arm64
+          sha256: 49d364984cc6cedaa905803a8da3756d9ed73779663e8d0b2324e5122fea0b4e
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/b/base-passwd/base-passwd_3.6.8+b1_arm64.deb
+            - https://snapshot.debian.org/file/429899ee6d487ab431656a0120bf98cc5d85a29f/base-passwd_3.6.8+b1_arm64.deb
+    - name: bash
+      version: 5.3-3
+      files:
+        - arch: arm64
+          sha256: 3d5b85492b06b32cd3e2fd639b2deb1e2f12e7e5402872ec11381ddf2fe03f61
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/b/bash/bash_5.3-3_arm64.deb
+            - https://snapshot.debian.org/file/2efca9d5f4ef313429ac06d0b82e86a0eecc8be5/bash_5.3-3_arm64.deb
+    - name: coreutils
+      version: 9.10-1
+      files:
+        - arch: arm64
+          sha256: adb3706665fe418549d4e0a4d53fdd5ccc1dc63ec2548d8c201d7d6101c99ac9
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/c/coreutils/coreutils_9.10-1_arm64.deb
+            - https://snapshot.debian.org/file/5582b5c6636d74441f1e7adb3f0c9b604f251460/coreutils_9.10-1_arm64.deb
+    - name: dash
+      version: 0.5.12-12+b1
+      files:
+        - arch: arm64
+          sha256: 162f2e04e74793fd1512e426b7d5f03b202fc8069959143f0bd8e55c61b90128
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/dash/dash_0.5.12-12+b1_arm64.deb
+            - https://snapshot.debian.org/file/cf9678df9c89d3891c78473ac03baa10d5f5f3f9/dash_0.5.12-12+b1_arm64.deb
+    - name: debconf
+      version: 1.5.92
+      files:
+        - arch: all
+          sha256: cdee7273fe92dad870fa6c7e3a8aa5b4001a8ddeffccb0958e1607bf15879803
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/debconf/debconf_1.5.92_all.deb
+            - https://snapshot.debian.org/file/c300c94c07d9bf124d57613c86018c1cab2d6eea/debconf_1.5.92_all.deb
+    - name: debianutils
+      version: 5.23.2+b1
+      files:
+        - arch: arm64
+          sha256: 94c6928768b080af44abd452c123cab9875d5c94bd776622fac64b7cb4e30b26
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/debianutils/debianutils_5.23.2+b1_arm64.deb
+            - https://snapshot.debian.org/file/e229b1480be6cc4f9f0b980f5793441fc3416175/debianutils_5.23.2+b1_arm64.deb
+    - name: diffutils
+      version: 1:3.12-1+b1
+      files:
+        - arch: arm64
+          sha256: fdb09c89f7a618de193404389058cb4aa2f96ff2483bca87f4aa7b9cdb0c1bc3
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/diffutils/diffutils_3.12-1+b1_arm64.deb
+            - https://snapshot.debian.org/file/55410563c704f421181f8adf9e8fd681756119ae/diffutils_3.12-1+b1_arm64.deb
+    - name: dpkg
+      version: 1.23.7
+      files:
+        - arch: arm64
+          sha256: 50d6dd42d3091d28339bac9f03a84dc2b34dfe8b8023e904f0ca744f8a16a804
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/dpkg/dpkg_1.23.7_arm64.deb
+            - https://snapshot.debian.org/file/ad9f8ea9c9cc73723891524865afbc2e47042b59/dpkg_1.23.7_arm64.deb
+    - name: findutils
+      version: 4.10.0-4
+      files:
+        - arch: arm64
+          sha256: 87202d9c40d5a5395a0acb13aefe70ce63080194491d2df0f7684d5476127403
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/f/findutils/findutils_4.10.0-4_arm64.deb
+            - https://snapshot.debian.org/file/860ae4d228ea5453fb0fed2b5ae43bfcaa4692c2/findutils_4.10.0-4_arm64.deb
+    - name: gcc-16-base
+      version: 16.1.0-1
+      files:
+        - arch: arm64
+          sha256: a4baf6d3a93c2821f30c442d39149aed57680e292b61001ed708e549f0477109
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/gcc-16/gcc-16-base_16.1.0-1_arm64.deb
+            - https://snapshot.debian.org/file/8e0bfbcf26eaf0d1be66da5f3e3e3010a05a79b9/gcc-16-base_16.1.0-1_arm64.deb
+    - name: grep
+      version: 3.12-1+b1
+      files:
+        - arch: arm64
+          sha256: 34f9a489d4cb19698521af3ebffc39da74da14ae9ba3feccde64e4868d301999
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/grep/grep_3.12-1+b1_arm64.deb
+            - https://snapshot.debian.org/file/2e782f3581fed71f55b272cfad024d011ab127d0/grep_3.12-1+b1_arm64.deb
+    - name: gzip
+      version: 1.13-1+b1
+      files:
+        - arch: arm64
+          sha256: 93e32bfa38a80c732fe9cf735f7732099dcd9c502dc2caeb1d5d3e80782eb478
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/gzip/gzip_1.13-1+b1_arm64.deb
+            - https://snapshot.debian.org/file/f8a9c487322d5da7cc88fcadb3aa6df65672f482/gzip_1.13-1+b1_arm64.deb
+    - name: hostname
+      version: 3.25+b1
+      files:
+        - arch: arm64
+          sha256: 4ae87145db8532e31a54eb8057e406a73ee41f9e575aeff8d1043cc91439689c
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/h/hostname/hostname_3.25+b1_arm64.deb
+            - https://snapshot.debian.org/file/96b256cac45207dd6519d761fadeb5c45693d880/hostname_3.25+b1_arm64.deb
+    - name: init-system-helpers
+      version: "1.69"
+      files:
+        - arch: all
+          sha256: 7d21de4ed4a680cc727bb5490620843b8066f510aac0c4d4430a1f010dc12012
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/i/init-system-helpers/init-system-helpers_1.69_all.deb
+            - https://snapshot.debian.org/file/28f73fa08d8b316362c7a5d7018f5dc9516786b4/init-system-helpers_1.69_all.deb
+    - name: libacl1
+      version: 2.3.2-3
+      files:
+        - arch: arm64
+          sha256: c6c11ed90427e154d96de6fbc4af812891ca430ebb8ca1286c6651f46d8b3e79
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/a/acl/libacl1_2.3.2-3_arm64.deb
+            - https://snapshot.debian.org/file/bb819bcfbf5548e052cfc7d65b964c30b318ae21/libacl1_2.3.2-3_arm64.deb
+    - name: libattr1
+      version: 1:2.5.2-4
+      files:
+        - arch: arm64
+          sha256: 8c437f5e079ef03c1c3a05d5c3a71c45654a19ce309dd45fa5d4f1f556fa31f0
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/a/attr/libattr1_2.5.2-4_arm64.deb
+            - https://snapshot.debian.org/file/490499c18fd1cd12fd1182ec8cc1af13d7c7feee/libattr1_2.5.2-4_arm64.deb
+    - name: libaudit-common
+      version: 1:4.1.2-1
+      files:
+        - arch: all
+          sha256: 3d4206918b2c61e7b95bdd2f7e7d927afb1432ecb0deecdd0ade209ed6150c93
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/a/audit/libaudit-common_4.1.2-1_all.deb
+            - https://snapshot.debian.org/file/859d05017a0b9baac80fa823ac92436a8fbd668c/libaudit-common_4.1.2-1_all.deb
+    - name: libaudit1
+      version: 1:4.1.2-1+b1
+      files:
+        - arch: arm64
+          sha256: 1b93d57f2e6b2919b05e64ea2e6be33fcc7a9f3b2f17d22f0ea25bbf10e1b934
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/a/audit/libaudit1_4.1.2-1+b1_arm64.deb
+            - https://snapshot.debian.org/file/1f0dafcf2ff4a0755424af119a1708a28c5db1b4/libaudit1_4.1.2-1+b1_arm64.deb
+    - name: libblkid1
+      version: 2.42.1-3
+      files:
+        - arch: arm64
+          sha256: 1a11c8036cec0291a5fe3fd576197fa1b7197e126c97dbfd8ab3e8cd8d877c90
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/u/util-linux/libblkid1_2.42.1-3_arm64.deb
+            - https://snapshot.debian.org/file/bfc75779bfdb630deb35bf0d450527a166e154f6/libblkid1_2.42.1-3_arm64.deb
+    - name: libbz2-1.0
+      version: 1.0.8-6+b2
+      files:
+        - arch: arm64
+          sha256: cca22caf6bcf0a547ee3d866aad175c88aab979065c179aa845b77724911c4bd
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/b/bzip2/libbz2-1.0_1.0.8-6+b2_arm64.deb
+            - https://snapshot.debian.org/file/00da0c90a61cc704496c56b18c433beb2e3f593d/libbz2-1.0_1.0.8-6+b2_arm64.deb
+    - name: libc-bin
+      version: 2.42-16
+      files:
+        - arch: arm64
+          sha256: e0fc9106ab711c081aeedcf215a5f9e2fb00c357a3c36a7b54338cdec4953ba5
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/glibc/libc-bin_2.42-16_arm64.deb
+            - https://snapshot.debian.org/file/a6e9d718d285cb7fa0ad0b90b5fbe02d354b718e/libc-bin_2.42-16_arm64.deb
+    - name: libc-gconv-modules-extra
+      version: 2.42-16
+      files:
+        - arch: arm64
+          sha256: 1b9bb9c2508e03a5b8c2fca623361e47ec13de03a1d37372fe35abfe88842932
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/glibc/libc-gconv-modules-extra_2.42-16_arm64.deb
+            - https://snapshot.debian.org/file/aabce8fcba3f62ff4a2d5a44e8437eb675b38b14/libc-gconv-modules-extra_2.42-16_arm64.deb
+    - name: libc6
+      version: 2.42-16
+      files:
+        - arch: arm64
+          sha256: c004bc57c5365f4b14efc876a87499e8a7c861db04aa6b6626c077fea1088b11
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/glibc/libc6_2.42-16_arm64.deb
+            - https://snapshot.debian.org/file/a8d5c13852e220074a32059f28005b1147e0bc45/libc6_2.42-16_arm64.deb
+    - name: libcap-ng0
+      version: 0.9.3-1
+      files:
+        - arch: arm64
+          sha256: 97e920d592ce9e78f3f6a2a67986209217791186bac8ff660deac6bdec505cbe
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libc/libcap-ng/libcap-ng0_0.9.3-1_arm64.deb
+            - https://snapshot.debian.org/file/b2bae230b67022bd3169fb38929c6db89ed123b7/libcap-ng0_0.9.3-1_arm64.deb
+    - name: libcrypt1
+      version: 1:4.5.1-1+b1
+      files:
+        - arch: arm64
+          sha256: 863b25d8262bf4c50377801c6fa72d42fd35b36490c319462c560bd588e6baf3
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libx/libxcrypt/libcrypt1_4.5.1-1+b1_arm64.deb
+            - https://snapshot.debian.org/file/fd4d1690f5ae9b074e832a2326566fac5db5bd42/libcrypt1_4.5.1-1+b1_arm64.deb
+    - name: libdb5.3t64
+      version: 5.3.28+dfsg2-11+b1
+      files:
+        - arch: arm64
+          sha256: b1a647dcbbab145d20dceba0253256b05cbda683bc7b4d9ce74ed6d1b5e80643
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/db5.3/libdb5.3t64_5.3.28+dfsg2-11+b1_arm64.deb
+            - https://snapshot.debian.org/file/1fc41bc18766bd92ad50bc6a64b42ca74c4a3153/libdb5.3t64_5.3.28+dfsg2-11+b1_arm64.deb
+    - name: libdebconfclient0
+      version: "0.283"
+      files:
+        - arch: arm64
+          sha256: 9aa3de348b42d7409ea53cd500fddca2321f8c27f9b37b16eeff2653438017fc
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/c/cdebconf/libdebconfclient0_0.283_arm64.deb
+            - https://snapshot.debian.org/file/1c1a8f5cb2cd719ae08043cc1e324be0e5f2dbe3/libdebconfclient0_0.283_arm64.deb
+    - name: libgcc-s1
+      version: 16.1.0-1
+      files:
+        - arch: arm64
+          sha256: 0be8ae2b3b5c41a4a74a47e7a44c4d2ff803020fcb09bb1bf0a0e1ef9babdab3
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/gcc-16/libgcc-s1_16.1.0-1_arm64.deb
+            - https://snapshot.debian.org/file/fd232abb4a23d51a0ee28089834c58ab1646b457/libgcc-s1_16.1.0-1_arm64.deb
+    - name: libgmp10
+      version: 2:6.3.0+dfsg-5+b2
+      files:
+        - arch: arm64
+          sha256: ceedd3ac17447facce0de2713b6f99d711fa41e7f26cb278778840054d93b6a7
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/gmp/libgmp10_6.3.0+dfsg-5+b2_arm64.deb
+            - https://snapshot.debian.org/file/626ab2c549bf269bbc736ae53ddea952c018a48d/libgmp10_6.3.0+dfsg-5+b2_arm64.deb
+    - name: liblzma5
+      version: 5.8.3-1
+      files:
+        - arch: arm64
+          sha256: 3f0cd33c5f54b6cac617f4cc585d8bfce3dec2029b48a875f2c2492da9e4246a
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/x/xz-utils/liblzma5_5.8.3-1_arm64.deb
+            - https://snapshot.debian.org/file/1396d84abb27e190cd2434fc1ee663b99347488c/liblzma5_5.8.3-1_arm64.deb
+    - name: libmd0
+      version: 1.2.0-2
+      files:
+        - arch: arm64
+          sha256: 8f8f9246a51026bea5b43aa53140159e99642c01dd6dcd1041b2793ceccce80f
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libm/libmd/libmd0_1.2.0-2_arm64.deb
+            - https://snapshot.debian.org/file/83b276656a2839e81d8ce0e0d79a629848c0ce8d/libmd0_1.2.0-2_arm64.deb
+    - name: libmount1
+      version: 2.42.1-3
+      files:
+        - arch: arm64
+          sha256: 561e509d14dfae7e714c85da8fb5308c37e262341699a72ec77d6b0a016295a2
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/u/util-linux/libmount1_2.42.1-3_arm64.deb
+            - https://snapshot.debian.org/file/9bba5549b1eb499a2f507dd9770db8951c70a1ae/libmount1_2.42.1-3_arm64.deb
+    - name: libpam-modules
+      version: 1.7.0-5+b2
+      files:
+        - arch: arm64
+          sha256: 37bbbc521664a4db6b3860f529dce236117326e5dc1a372d98502ece772359d0
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/p/pam/libpam-modules_1.7.0-5+b2_arm64.deb
+            - https://snapshot.debian.org/file/a3c283ee09f564cc0035db45e3ca512973441023/libpam-modules_1.7.0-5+b2_arm64.deb
+    - name: libpam-modules-bin
+      version: 1.7.0-5+b2
+      files:
+        - arch: arm64
+          sha256: ace71fe9fbb4aa01f523a1aaf8c4e4b8aafb592580efdfc635e51ab593811ea7
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/p/pam/libpam-modules-bin_1.7.0-5+b2_arm64.deb
+            - https://snapshot.debian.org/file/5693944857749221180d1e3c35f029ac4ccb9b7f/libpam-modules-bin_1.7.0-5+b2_arm64.deb
+    - name: libpam-runtime
+      version: 1.7.0-5
+      files:
+        - arch: all
+          sha256: b02792c9ed6174db695a653b95ef3629fdac3a73ba1eff1754ab161b5711bfbf
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/p/pam/libpam-runtime_1.7.0-5_all.deb
+            - https://snapshot.debian.org/file/14bae5b5fd64a19b3fb77c220fd58d2dee519dc3/libpam-runtime_1.7.0-5_all.deb
+    - name: libpam0g
+      version: 1.7.0-5+b2
+      files:
+        - arch: arm64
+          sha256: dd32e09bd2b56d1bb87dc145cf562864ebc02661db8238b5a48cae384f896a15
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/p/pam/libpam0g_1.7.0-5+b2_arm64.deb
+            - https://snapshot.debian.org/file/def7d514bc57ba64a0bad971ec32c3eb2ab72d55/libpam0g_1.7.0-5+b2_arm64.deb
+    - name: libpcre2-8-0
+      version: 10.46-1+b2
+      files:
+        - arch: arm64
+          sha256: 8960f598a0eaf195bf9e17ac7cf1aca7450e5d2acb3ce5a6e85f898e5a6c218f
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/p/pcre2/libpcre2-8-0_10.46-1+b2_arm64.deb
+            - https://snapshot.debian.org/file/fbe98d2aebc61ea5c3f9a1217c877bea35f45969/libpcre2-8-0_10.46-1+b2_arm64.deb
+    - name: libselinux1
+      version: 3.10-1
+      files:
+        - arch: arm64
+          sha256: 38698a3cff1573083ef64a64bc63a33edc96fca8f8228e07bfbec7a5736e1897
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libs/libselinux/libselinux1_3.10-1_arm64.deb
+            - https://snapshot.debian.org/file/c51eed96eb7134eb317266b2609aab9337fdcee7/libselinux1_3.10-1_arm64.deb
+    - name: libsmartcols1
+      version: 2.42.1-3
+      files:
+        - arch: arm64
+          sha256: ff92e8335dd478a9c717c8f4fba8882659a2f259dc76598f77a34a0519bf1fa5
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/u/util-linux/libsmartcols1_2.42.1-3_arm64.deb
+            - https://snapshot.debian.org/file/991dc510692fd202801c81c33b4393f97b21f860/libsmartcols1_2.42.1-3_arm64.deb
+    - name: libssl3t64
+      version: 3.6.2-1
+      files:
+        - arch: arm64
+          sha256: ac82a431607d362fe03bd74966ddd038e96b2fcc78def8cbec2ad418f53d9f41
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/o/openssl/libssl3t64_3.6.2-1_arm64.deb
+            - https://snapshot.debian.org/file/48efac9321a54fbd934ccb7f71fc2751673e9a20/libssl3t64_3.6.2-1_arm64.deb
+    - name: libsystemd0
+      version: 260.1-1
+      files:
+        - arch: arm64
+          sha256: a9b4b48af25e5524ce437ce9cbe9aa36b6c910dcac83012d3eb3227a0572be57
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/s/systemd/libsystemd0_260.1-1_arm64.deb
+            - https://snapshot.debian.org/file/a4bc3925528dea72a3dab164aa84130463cf8f0d/libsystemd0_260.1-1_arm64.deb
+    - name: libtinfo6
+      version: 6.6+20251231-1+b1
+      files:
+        - arch: arm64
+          sha256: 29874f3f80d202917d13254c3b863d05dd0dfa53de634e3770f4bac8b0bd3012
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/n/ncurses/libtinfo6_6.6+20251231-1+b1_arm64.deb
+            - https://snapshot.debian.org/file/d2079eebdcc5f59766d56910743f6613acff3c17/libtinfo6_6.6+20251231-1+b1_arm64.deb
+    - name: libudev1
+      version: 260.1-1
+      files:
+        - arch: arm64
+          sha256: a0c6cb5dd5e648d74613148a26180740d68b135dbbf3874ad4ebf55faf7bf18a
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/s/systemd/libudev1_260.1-1_arm64.deb
+            - https://snapshot.debian.org/file/d7a12970f3b46153ed770e42c1f3e65db0aba2e2/libudev1_260.1-1_arm64.deb
+    - name: libuuid1
+      version: 2.42.1-3
+      files:
+        - arch: arm64
+          sha256: 9925ead062917a87d473f21dd4518a3515b3d07abf9ccbdc6434f439f4cbf04a
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/u/util-linux/libuuid1_2.42.1-3_arm64.deb
+            - https://snapshot.debian.org/file/658a8ee7382ec3db2e69316872338081158f9bfc/libuuid1_2.42.1-3_arm64.deb
+    - name: libzstd1
+      version: 1.5.7+dfsg-3+b2
+      files:
+        - arch: arm64
+          sha256: 480a5f0d14feb7e95130ccf726d8b07bd69fcc01f4806c8c8df6098f75228f90
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libz/libzstd/libzstd1_1.5.7+dfsg-3+b2_arm64.deb
+            - https://snapshot.debian.org/file/18f065d8e3eba05ea7dd09a97178fb773cb9d8cc/libzstd1_1.5.7+dfsg-3+b2_arm64.deb
+    - name: mawk
+      version: 1.3.4.20260302-1
+      files:
+        - arch: arm64
+          sha256: 1432ed713469aad2fe56bdf0f37723e323fe8bb8bed0cd29602a91b0eb9a91e4
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/m/mawk/mawk_1.3.4.20260302-1_arm64.deb
+            - https://snapshot.debian.org/file/c189815c636f89b4736395baf90b720b8d6abcd5/mawk_1.3.4.20260302-1_arm64.deb
+    - name: ncurses-base
+      version: 6.6+20251231-1
+      files:
+        - arch: all
+          sha256: bdb96ba736d5301f7c05e7aa51aad96d88ddeaac0028e9276f22eb62d24f73cd
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/n/ncurses/ncurses-base_6.6+20251231-1_all.deb
+            - https://snapshot.debian.org/file/0ef29c099165377c71c728a740f8aec29700c7eb/ncurses-base_6.6+20251231-1_all.deb
+    - name: ncurses-bin
+      version: 6.6+20251231-1+b1
+      files:
+        - arch: arm64
+          sha256: 2fc1c2c7c30421d285e9a900f921c8a7ed6f15b82479a00d05684206e90b8b37
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/n/ncurses/ncurses-bin_6.6+20251231-1+b1_arm64.deb
+            - https://snapshot.debian.org/file/174e3d36262d6f2207a64a80a653a8d9f4251054/ncurses-bin_6.6+20251231-1+b1_arm64.deb
+    - name: openssl-provider-legacy
+      version: 3.6.2-1
+      files:
+        - arch: arm64
+          sha256: cd666b00d811f813d53b541e2665252ebe398efba405f7809e747b9cdf6d5270
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/o/openssl/openssl-provider-legacy_3.6.2-1_arm64.deb
+            - https://snapshot.debian.org/file/6125134cca7768cb1d1a968513c103a9987f300d/openssl-provider-legacy_3.6.2-1_arm64.deb
+    - name: perl-base
+      version: 5.40.1-7+b1
+      files:
+        - arch: arm64
+          sha256: 66af778211bd6bd10bb1280d725ea0e76f347c031cc9a0ab1f6f7c1753b0990b
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/p/perl/perl-base_5.40.1-7+b1_arm64.deb
+            - https://snapshot.debian.org/file/5a19eed44f5c5f06ddd175926b1b37990c706f9e/perl-base_5.40.1-7+b1_arm64.deb
+    - name: sed
+      version: 4.9-3
+      files:
+        - arch: arm64
+          sha256: 8637cfc7ccb30c56970af22c0cd911153c9f4ae848daeade050ac16a1e3b9675
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/s/sed/sed_4.9-3_arm64.deb
+            - https://snapshot.debian.org/file/a6c9fa836b8a03d3ea4cda648078429452b01f64/sed_4.9-3_arm64.deb
+    - name: sysvinit-utils
+      version: 3.18-1
+      files:
+        - arch: arm64
+          sha256: eff5de69c0029cf4ef33fd6d1b951c9821f7888d9fc62504f472cbd1b604809a
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/s/sysvinit/sysvinit-utils_3.18-1_arm64.deb
+            - https://snapshot.debian.org/file/121c429ea3df73ffe48c2cd47e33c2e091c2d348/sysvinit-utils_3.18-1_arm64.deb
+    - name: tar
+      version: 1.35+dfsg-4
+      files:
+        - arch: arm64
+          sha256: e19a4c79a655c464f4e99d8032db9800533f66f3b22864ce12c4ae25685bedea
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/t/tar/tar_1.35+dfsg-4_arm64.deb
+            - https://snapshot.debian.org/file/cb6d6aae16e4d910b3dc87e014bf7ae1b86883af/tar_1.35+dfsg-4_arm64.deb
+    - name: util-linux
+      version: 2.42.1-3
+      files:
+        - arch: arm64
+          sha256: b7cf1e9abf044c2aa11c4591d4cbf6ea99e5f928313a1aaeb4327bf94dbd10a8
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/u/util-linux/util-linux_2.42.1-3_arm64.deb
+            - https://snapshot.debian.org/file/1b007203f32d559b21b29826d2cb920a82317533/util-linux_2.42.1-3_arm64.deb
+    - name: zlib1g
+      version: 1:1.3.dfsg+really1.3.2-3
+      files:
+        - arch: arm64
+          sha256: a77a1a137da4f6e440fa638b00a60dc3d7124e9678402ea5335bc02e75bf267e
+          urls:
+            - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.2-3_arm64.deb
+            - https://snapshot.debian.org/file/4e5ce33740b81ef7c5887d0653fd9c7b2e2ef983/zlib1g_1.3.dfsg+really1.3.2-3_arm64.deb

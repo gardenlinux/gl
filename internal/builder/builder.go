@@ -263,6 +263,16 @@ func (b *Builder) Configurables() []module.Configurable {
 	return []module.Configurable{b.producer}
 }
 
+// PackagesDir returns the directory with the package definitions.
+func (b *Builder) PackagesDir() string {
+	return b.cfg.Packages
+}
+
+// RootfsDepsPath returns the file with the hashes of the indices of the rootfs tools, or an empty string if there is none.
+func (b *Builder) RootfsDepsPath() string {
+	return b.cfg.RootfsDeps
+}
+
 // Prefixes returns the artifact key prefixes the builder is the origin for.
 func (*Builder) Prefixes() []string {
 	return []string{"pkg:", "deb:", "rootfs:"}

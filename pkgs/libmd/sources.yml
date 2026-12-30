@@ -1,0 +1,12 @@
+sources:
+  - name: "libmd_1.2.0.orig.tar.xz"
+    hash: "ac15ffb8430502fbaccdec66c5a82ee0eab0b0f36220df56710feadfeb13d0a0"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libm/libmd/libmd_1.2.0.orig.tar.xz"
+      - "https://snapshot.debian.org/file/27fc99e6966a3bf2c61f5d1faca4f11c580eac1d/libmd_1.2.0.orig.tar.xz"
+packaging:
+  name: "libmd_1.2.0-2.debian.tar.xz"
+  hash: "f874725b64236f70749c9234a132f789fc8357da9f4ecfca67923abcd05a4047"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libm/libmd/libmd_1.2.0-2.debian.tar.xz"
+    - "https://snapshot.debian.org/file/fd6ea271e915834063e0e7704234bf580b02dadb/libmd_1.2.0-2.debian.tar.xz"

@@ -542,3 +542,20 @@ SHA256: deadbeef
 		})
 	}
 }
+
+func TestPackage_ArchiveFields(t *testing.T) {
+	t.Parallel()
+	index, err := debian.LoadIndex(strings.NewReader(`Package: foo
+Version: 1:1.0-1+b1
+Architecture: all
+Maintainer: test
+Description: test
+Filename: pool/main/f/foo/foo_1.0-1+b1_all.deb
+SHA256: deadbeef
+`))
+	require.NoError(t, err)
+	pkg := index.Package("foo")
+	require.Equal(t, "1:1.0-1+b1", pkg.Version())
+	require.Equal(t, "all", pkg.Architecture())
+	require.Equal(t, "pool/main/f/foo/foo_1.0-1+b1_all.deb", pkg.Filename())
+}

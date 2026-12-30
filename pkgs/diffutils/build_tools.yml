@@ -32,7 +32,7 @@ tools:
             - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/a/autotools-dev/autotools-dev_20240727.1+nmu1_all.deb
             - https://snapshot.debian.org/file/204a23ec551f94f35f7d185ba689de6de95837f6/autotools-dev_20240727.1+nmu1_all.deb
     - name: base-files
-      version: '14.2'
+      version: "14.2"
       files:
         - arch: arm64
           sha256: 507d871e4bf46a9d2020de6cfcea26d4625b67e124ad236769502e88546415d9
@@ -88,7 +88,7 @@ tools:
             - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/u/util-linux/bsdextrautils_2.42.1-3_arm64.deb
             - https://snapshot.debian.org/file/0b5de96b2a65b028c8818bc60e4e0d33e6d331d1/bsdextrautils_2.42.1-3_arm64.deb
     - name: build-essential
-      version: '12.12'
+      version: "12.12"
       files:
         - arch: arm64
           sha256: 3278c93c699f9c12b6f7fe8e03393aa50d1c6b1c4b35da8f15b1c7bae67dc961
@@ -160,7 +160,7 @@ tools:
             - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/debconf/debconf_1.5.92_all.deb
             - https://snapshot.debian.org/file/c300c94c07d9bf124d57613c86018c1cab2d6eea/debconf_1.5.92_all.deb
     - name: debhelper
-      version: '13.31'
+      version: "13.31"
       files:
         - arch: all
           sha256: d048cf07e3866403afe46ac97df5c53d37d2c231b44688ed898281549b958e6f
@@ -176,7 +176,7 @@ tools:
             - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/debianutils/debianutils_5.23.2+b1_arm64.deb
             - https://snapshot.debian.org/file/e229b1480be6cc4f9f0b980f5793441fc3416175/debianutils_5.23.2+b1_arm64.deb
     - name: dh-autoreconf
-      version: '22'
+      version: "22"
       files:
         - arch: all
           sha256: 2ffdf463452639a30a8716f3e88624c2e986aa3c02607bb12fe04f1f83edf4b0
@@ -376,7 +376,7 @@ tools:
             - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/h/hostname/hostname_3.25+b1_arm64.deb
             - https://snapshot.debian.org/file/96b256cac45207dd6519d761fadeb5c45693d880/hostname_3.25+b1_arm64.deb
     - name: init-system-helpers
-      version: '1.69'
+      version: "1.69"
       files:
         - arch: all
           sha256: 7d21de4ed4a680cc727bb5490620843b8066f510aac0c4d4430a1f010dc12012
@@ -560,7 +560,7 @@ tools:
             - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/db5.3/libdb5.3t64_5.3.28+dfsg2-11+b1_arm64.deb
             - https://snapshot.debian.org/file/1fc41bc18766bd92ad50bc6a64b42ca74c4a3153/libdb5.3t64_5.3.28+dfsg2-11+b1_arm64.deb
     - name: libdebconfclient0
-      version: '0.283'
+      version: "0.283"
       files:
         - arch: arm64
           sha256: 9aa3de348b42d7409ea53cd500fddca2321f8c27f9b37b16eeff2653438017fc
@@ -568,7 +568,7 @@ tools:
             - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/c/cdebconf/libdebconfclient0_0.283_arm64.deb
             - https://snapshot.debian.org/file/1c1a8f5cb2cd719ae08043cc1e324be0e5f2dbe3/libdebconfclient0_0.283_arm64.deb
     - name: libdebhelper-perl
-      version: '13.31'
+      version: "13.31"
       files:
         - arch: all
           sha256: 9d8bfa9236d7acd07e8b90d2967ba8a0385d74c29605fa722056792e01c0b042
@@ -1192,7 +1192,7 @@ tools:
             - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/t/tar/tar_1.35+dfsg-4_arm64.deb
             - https://snapshot.debian.org/file/cb6d6aae16e4d910b3dc87e014bf7ae1b86883af/tar_1.35+dfsg-4_arm64.deb
     - name: tex-common
-      version: '6.20'
+      version: "6.20"
       files:
         - arch: all
           sha256: 33bd051781279c33c8912180522865f070463c398fa0d8be0f6baea35c921e55
@@ -1216,7 +1216,7 @@ tools:
             - https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/t/texinfo/texinfo-lib_7.3-2_arm64.deb
             - https://snapshot.debian.org/file/4e70ce7f3bcfda53d0680803e741d777c70fc601/texinfo-lib_7.3-2_arm64.deb
     - name: ucf
-      version: '3.0053'
+      version: "3.0053"
       files:
         - arch: all
           sha256: 9b45150540f0d83e6fdcc7e56b2d2308cfa0f7e136ec63b0968b6a6c41b0f324

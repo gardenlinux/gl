@@ -1,0 +1,12 @@
+sources:
+  - name: "coreutils_9.10.orig.tar.xz"
+    hash: "16535a9adf0b10037364e2d612aad3d9f4eca3a344949ced74d12faf4bd51d25"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/c/coreutils/coreutils_9.10.orig.tar.xz"
+      - "https://snapshot.debian.org/file/8b7c368651566705385560c22c22484b91f3dbe4/coreutils_9.10.orig.tar.xz"
+packaging:
+  name: "coreutils_9.10-1.debian.tar.xz"
+  hash: "eb9bb80fdee97fc5ae7550dfad6fbdc666483e354c813844aa775245ffcd84a6"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/c/coreutils/coreutils_9.10-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/5951eda1cdcb9e7c6bb30dda0985efa525d02e09/coreutils_9.10-1.debian.tar.xz"

@@ -1,0 +1,6 @@
+packaging:
+  name: "base-passwd_3.6.8.tar.xz"
+  hash: "fab3d0e6e8b641e116bda9bd5f7a7ed24482384c1513f6a369b506327fbc8dde"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/b/base-passwd/base-passwd_3.6.8.tar.xz"
+    - "https://snapshot.debian.org/file/e86400fefe7a12acf70b2a57a9069d5ae5383032/base-passwd_3.6.8.tar.xz"

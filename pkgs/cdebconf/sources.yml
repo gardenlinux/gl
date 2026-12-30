@@ -1,0 +1,6 @@
+packaging:
+  name: "cdebconf_0.283.tar.xz"
+  hash: "2ffade6f06f7ff83e1264b0d83a1fb769dc6bac4cd612d3e3079f85f56695fb1"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/c/cdebconf/cdebconf_0.283.tar.xz"
+    - "https://snapshot.debian.org/file/19e5f5779bad21cc676718355fccfabc195111b4/cdebconf_0.283.tar.xz"

@@ -8,6 +8,7 @@ import (
 	"github.com/gardenlinux/gl/internal/artifact"
 	"github.com/gardenlinux/gl/internal/builder"
 	"github.com/gardenlinux/gl/internal/env"
+	"github.com/gardenlinux/gl/internal/maintainer"
 	"github.com/gardenlinux/gl/internal/module"
 )
 
@@ -36,13 +37,15 @@ func init() {
 type GL struct {
 	*module.Root
 
-	engine *artifact.Engine
+	engine     *artifact.Engine
+	maintainer *maintainer.Maintainer
 }
 
 type glConfig struct {
 	//nolint:revive,nolintlint // The remain tag overrides the -, which is necessary to avoid an implicit name.
-	Engine  module.Slot[*artifact.Engine] `mapstructure:"-,remain"`
-	Builder module.Slot[*builder.Builder] `mapstructure:"builder"`
+	Engine  module.Slot[*artifact.Engine]       `mapstructure:"-,remain"`
+	Builder module.Slot[*builder.Builder]       `mapstructure:"builder"`
+	Debian  module.Slot[*maintainer.Maintainer] `mapstructure:"debian,omitzero"`
 }
 
 // New creates and configures a GL from raw configuration.
@@ -83,12 +86,25 @@ func (g *GL) Configure(rawCfg map[string]any) error {
 		return fmt.Errorf("cannot configure engine: %w", err)
 	}
 
+	if cfg.Debian != nil {
+		g.maintainer = maintainer.NewMaintainer(module.NewBase(g.Base, true), b.PackagesDir(), b.RootfsDepsPath())
+		err = g.maintainer.Configure(cfg.Debian)
+		if err != nil {
+			return fmt.Errorf("cannot configure debian: %w", err)
+		}
+	}
+
 	return nil
 }
 
 // Configurables returns configurable entities in support of the module system.
 func (g *GL) Configurables() []module.Configurable {
-	return []module.Configurable{g.engine}
+	configurables := []module.Configurable{g.engine}
+	if g.maintainer != nil {
+		configurables = append(configurables, g.maintainer)
+	}
+
+	return configurables
 }
 
 // Build builds all artifacts reachable from targets, building missing dependencies.
@@ -112,6 +128,52 @@ func (g *GL) BuildOne(ctx context.Context, target string, force bool) error {
 		}
 
 		return nil
+	})
+}
+
+// FetchInputs downloads the inputs of the named packages that the CAS does not have, or those of all packages and the rootfs without names.
+func (g *GL) FetchInputs(ctx context.Context, names, arches []string) error {
+	return g.maintain(ctx, func(m *maintainer.Maintainer) error {
+		inErr := m.Fetch(ctx, names, arches)
+		if inErr != nil {
+			return fmt.Errorf("cannot fetch inputs: %w", inErr)
+		}
+
+		return nil
+	})
+}
+
+// ImportPackages brings the named packages to the newest version in a suite of Debian, or to the given one, and keeps our own changes.
+func (g *GL) ImportPackages(ctx context.Context, names []string, suite, snapshot, version string) error {
+	return g.maintain(ctx, func(m *maintainer.Maintainer) error {
+		inErr := m.Import(ctx, names, suite, snapshot, version)
+		if inErr != nil {
+			return fmt.Errorf("cannot import packages: %w", inErr)
+		}
+
+		return nil
+	})
+}
+
+// LockTools pins the tools of the named packages, and optionally those of the rootfs, to the ones in a snapshot of Debian.
+func (g *GL) LockTools(ctx context.Context, names []string, rootfs bool, arches []string, suite, snapshot string) error {
+	return g.maintain(ctx, func(m *maintainer.Maintainer) error {
+		inErr := m.Lock(ctx, names, rootfs, arches, suite, snapshot)
+		if inErr != nil {
+			return fmt.Errorf("cannot lock tools: %w", inErr)
+		}
+
+		return nil
+	})
+}
+
+func (g *GL) maintain(ctx context.Context, maintain func(*maintainer.Maintainer) error) error {
+	if g.maintainer == nil {
+		return errors.New("missing debian in the configuration")
+	}
+
+	return g.build(ctx, func(*artifact.Engine) error {
+		return maintain(g.maintainer)
 	})
 }
 

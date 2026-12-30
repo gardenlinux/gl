@@ -1,0 +1,6 @@
+packaging:
+  name: "debianutils_5.23.2.tar.xz"
+  hash: "79e524b7526dba2ec5c409d0ee52ebec135815cf5b2907375d444122e0594b69"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/d/debianutils/debianutils_5.23.2.tar.xz"
+    - "https://snapshot.debian.org/file/7432fd03bb106c03e2c6e34ffc042a5f83ae7652/debianutils_5.23.2.tar.xz"

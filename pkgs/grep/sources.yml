@@ -4,3 +4,9 @@ sources:
     urls:
       - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/grep/grep_3.12.orig.tar.xz"
       - "https://snapshot.debian.org/file/4b4df79f5963041d515ef64cfa245e0193a33009/grep_3.12.orig.tar.xz"
+packaging:
+  name: "grep_3.12-1.debian.tar.xz"
+  hash: "5baef65e599c41285a0393c1c6845c03c9b29f14765447911a1871a50321fd42"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/g/grep/grep_3.12-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/daa8196d67d92f7600266dd694bafc09b9bb0407/grep_3.12-1.debian.tar.xz"

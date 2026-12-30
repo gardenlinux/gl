@@ -4,3 +4,9 @@ sources:
     urls:
       - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/k/kmod/kmod_34.2.orig.tar.xz"
       - "https://snapshot.debian.org/file/8ff9bf7518ecb95e1d35a1fef94346924416e30d/kmod_34.2.orig.tar.xz"
+packaging:
+  name: "kmod_34.2-2.debian.tar.xz"
+  hash: "93c9d227cf07a7c18a7292a79e51c94a6ea23e0ef4626ab2c31b5d711c73cefe"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/k/kmod/kmod_34.2-2.debian.tar.xz"
+    - "https://snapshot.debian.org/file/cae7eeaa09da06449a3202ebd921fc87d477ef4b/kmod_34.2-2.debian.tar.xz"

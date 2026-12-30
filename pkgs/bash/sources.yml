@@ -1,0 +1,12 @@
+sources:
+  - name: "bash_5.3.orig.tar.xz"
+    hash: "a70de6bb41f5e192534a5a1836b1d7fad9a8d4818a6e1506d70f38441552c17a"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/b/bash/bash_5.3.orig.tar.xz"
+      - "https://snapshot.debian.org/file/2e1b210a4d7e3969158fcaa03502fe9e4dff0bf5/bash_5.3.orig.tar.xz"
+packaging:
+  name: "bash_5.3-3.debian.tar.xz"
+  hash: "d2542e1e6c33511266814496916a72a7a5aa50f690fba7f37a1308fc73f6407a"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/b/bash/bash_5.3-3.debian.tar.xz"
+    - "https://snapshot.debian.org/file/cc7de5ffe3528ac4277cc6ced477ca7bf2c6c6b2/bash_5.3-3.debian.tar.xz"

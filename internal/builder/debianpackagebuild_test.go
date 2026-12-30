@@ -1327,6 +1327,34 @@ func TestExtractSource_DataAfterTheEnd(t *testing.T) {
 	}
 }
 
+// An archive can name owners that do not exist in the user namespace.
+func TestExtractSource_UnknownOwner(t *testing.T) {
+	t.Parallel()
+	b := startedBuilder(t)
+	store := newStore(t)
+	stagingDir := t.TempDir()
+	require.NoError(t, os.Mkdir(filepath.Join(stagingDir, "p-1.0"), 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(stagingDir, "p-1.0/script"), nil, 0o600))
+	require.NoError(t, os.Chmod(filepath.Join(stagingDir, "p-1.0/script"), 0o755))
+	archive, err := exec.CommandContext(testCtx(t), "tar", "-cz", "--owner=:197611", "--group=:197611", "-C", stagingDir, "p-1.0").Output()
+	require.NoError(t, err)
+	hash, err := cas.PutFrom(testCtx(t), store, bytes.NewReader(archive), false)
+	require.NoError(t, err)
+	pkgDir := filepath.Join(t.TempDir(), "p")
+	require.NoError(t, os.MkdirAll(filepath.Join(pkgDir, "src/debian"), 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(pkgDir, "sources.yml"), []byte("sources:\n  - name: p_1.0.orig.tar.gz\n    hash: "+hash+"\n"), 0o644))
+
+	rootfsDir := t.TempDir()
+	t.Cleanup(func() {
+		_ = b.env.ChangeOwner(testCtx(t), filepath.Join(rootfsDir, "build"), 0, 0, true)
+	})
+	require.NoError(t, testPackage(b, "p", resolverArch).extractSource(testCtx(t), store, "p", pkgDir, rootfsDir))
+
+	var owner bytes.Buffer
+	require.NoError(t, cmd.Exec(testCtx(t), b.env, &cmd.Opts{Stdout: &owner}, "stat", "--format=%u:%g %a", filepath.Join(rootfsDir, "build/p/script")))
+	require.Equal(t, "1000:1000 755\n", owner.String())
+}
+
 func TestExtractSource_MissingBlob(t *testing.T) {
 	t.Parallel()
 	b := startedBuilder(t)
@@ -1336,7 +1364,7 @@ func TestExtractSource_MissingBlob(t *testing.T) {
 		[]byte("sources:\n  - name: p_1.0.orig.tar.gz\n    hash: "+strings.Repeat("0", 64)+"\n"), 0o644))
 
 	err := testPackage(b, "p", resolverArch).extractSource(testCtx(t), newStore(t), "p", pkgDir, t.TempDir())
-	require.ErrorContains(t, err, `cannot extract "p_1.0.orig.tar.gz"`)
+	require.ErrorContains(t, err, `cannot extract "p_1.0.orig.tar.gz": not present, gl pkg fetch downloads it`)
 	_, ok := errors.AsType[*cas.NotPresentError](err)
 	require.True(t, ok)
 }

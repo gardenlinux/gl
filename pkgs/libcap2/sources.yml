@@ -1,0 +1,12 @@
+sources:
+  - name: "libcap2_2.78.orig.tar.xz"
+    hash: "0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libc/libcap2/libcap2_2.78.orig.tar.xz"
+      - "https://snapshot.debian.org/file/bfb2212f20f7d856d19346495081284b22d2f4ba/libcap2_2.78.orig.tar.xz"
+packaging:
+  name: "libcap2_2.78-1.debian.tar.xz"
+  hash: "598b0acae1d5caf1b12b2645f1ea886f405ad86127cda9cc2732eee5463e2a53"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libc/libcap2/libcap2_2.78-1.debian.tar.xz"
+    - "https://snapshot.debian.org/file/8bdfeac1ea5505e79a00a3a1284a4847087d9d0c/libcap2_2.78-1.debian.tar.xz"

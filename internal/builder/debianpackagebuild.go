@@ -257,10 +257,19 @@ func (*debianPackageBuild) loadUpstreamIndex(ctx context.Context, store cas.CAS,
 		return inErr
 	})
 	if err != nil {
-		return nil, fmt.Errorf("cannot get build dependency index: %w", err)
+		return nil, fmt.Errorf("cannot get build dependency index: %w", explainMissingInput(err))
 	}
 
 	return index, nil
+}
+
+func explainMissingInput(err error) error {
+	_, ok := errors.AsType[*cas.NotPresentError](err)
+	if ok {
+		return fmt.Errorf("%w, gl pkg fetch downloads it", err)
+	}
+
+	return err
 }
 
 func (*debianPackageBuild) readBuildProfiles(pkgDir string) ([]string, error) {
@@ -534,10 +543,10 @@ func (p *debianPackageBuild) extractSource(ctx context.Context, store cas.CAS, s
 			return cmd.Exec(ctx, p.builder.env, &cmd.Opts{
 				Stdin:  r,
 				Stdout: os.Stdout,
-			}, "tar", "-x", decompressFlag, "--strip-components=1", "-C", extractDir)
+			}, "tar", "-x", decompressFlag, "--no-same-owner", "--strip-components=1", "-C", extractDir)
 		})
 		if err != nil {
-			return fmt.Errorf("cannot extract %q: %w", src.Name, err)
+			return fmt.Errorf("cannot extract %q: %w", src.Name, explainMissingInput(err))
 		}
 	}
 

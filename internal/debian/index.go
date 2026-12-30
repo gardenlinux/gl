@@ -145,6 +145,21 @@ func (pkg *Package) Package() string {
 	return pkg.stanza.Package
 }
 
+// Version returns the version of the package.
+func (pkg *Package) Version() string {
+	return pkg.stanza.Version.String()
+}
+
+// Architecture returns the architecture of the package.
+func (pkg *Package) Architecture() string {
+	return pkg.stanza.Values["Architecture"]
+}
+
+// Filename returns the path of the package's .deb in its archive, or an empty string if the index does not say.
+func (pkg *Package) Filename() string {
+	return pkg.stanza.Filename
+}
+
 // SHA256 returns the hex-encoded SHA256 of the package's .deb.
 func (pkg *Package) SHA256() string {
 	return pkg.stanza.SHA256

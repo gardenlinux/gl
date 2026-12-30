@@ -37,6 +37,7 @@ func run() int {
 		c.PersistentFlags().Bool("glacial", false, "disable all parallelism")
 		c.PersistentFlags().String("config-file", "", "path to configuration file")
 		c.AddCommand(buildCmd())
+		c.AddCommand(pkgCmd())
 		c.AddCommand(advCmd())
 	}, func(ctx context.Context, cfg *viper.Viper) (context.Context, error) {
 		keys, inErr := module.ConfigKeys((*gl.GL)(nil), module.MaxSliceLen(cfg.AllSettings()))

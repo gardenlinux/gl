@@ -1,0 +1,12 @@
+sources:
+  - name: "libzstd_1.5.7+dfsg.orig.tar.xz"
+    hash: "0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libz/libzstd/libzstd_1.5.7+dfsg.orig.tar.xz"
+      - "https://snapshot.debian.org/file/232037627d9d8bd80033e4316bdb62f737c9968f/libzstd_1.5.7+dfsg.orig.tar.xz"
+packaging:
+  name: "libzstd_1.5.7+dfsg-3.debian.tar.xz"
+  hash: "ada18b02a46878f2f0a845fd003179ab9591f7f96f0b984db06a024ab46ae81f"
+  urls:
+    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/libz/libzstd/libzstd_1.5.7+dfsg-3.debian.tar.xz"
+    - "https://snapshot.debian.org/file/d76420f95ef78e506dadb5f0a1fec02812761b1d/libzstd_1.5.7+dfsg-3.debian.tar.xz"
