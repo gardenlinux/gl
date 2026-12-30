@@ -1,0 +1,477 @@
+Source: linux
+Section: kernel
+Priority: optional
+Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
+Uploaders: Bastian Blank <waldi@debian.org>, maximilian attems <maks@debian.org>, Ben Hutchings <benh@debian.org>, Salvatore Bonaccorso <carnil@debian.org>
+Standards-Version: 4.2.0
+Build-Depends: cpio <!pkg.linux.noudeb>, debhelper-compat (= 13), dh-python <!pkg.linux.notools>, python3-dacite:native, python3-jinja2:native, python3:native, quilt
+Build-Depends-Arch: asciidoctor [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nodoc !nopython !pkg.linux.mintools !pkg.linux.notools>, autoconf [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, automake [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, bc [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.quick>, bindgen:native (>= 0.65.1) [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.norust>, binutils-dev [hppa] <!pkg.linux.mintools !pkg.linux.notools>, bison [amd64 arm64 linux-any] <!pkg.linux.notools> <!pkg.linux.nokernel !pkg.linux.quick>, flex [amd64 arm64 linux-any] <!pkg.linux.notools> <!pkg.linux.nokernel !pkg.linux.quick>, gcc-16-for-host [amd64 arm64] <!pkg.linux.nokernel>, gcc-arm-linux-gnueabihf [arm64] <!pkg.linux.nokernel>, gcc-multilib [amd64 mips64 mips64el mips64r6 mips64r6el ppc64 sparc64] <!cross !nopython !pkg.linux.mintools !pkg.linux.notools>, kmod [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.quick>, libaudit-dev [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libbabeltrace-dev [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libcap-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libconfig-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libdebuginfod-dev [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libdw-dev [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libelf-dev [linux-any] <!pkg.linux.notools>, libelf-dev:native [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.quick>, libglib2.0-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libncurses-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libnewt-dev [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libnl-3-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libnl-genl-3-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libnuma-dev [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libopencsd-dev (>= 1.1.1) [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libpci-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libperl-dev [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libpython3-dev [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libssl-dev [linux-any] <!pkg.linux.notools>, libssl-dev:native [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.quick>, libtool [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libtraceevent-dev (>= 1:1.5) [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64 x32] <!pkg.linux.mintools !pkg.linux.notools>, libtracefs-dev (>= 1.3) [amd64 arm64 armhf i386 x32] <!pkg.linux.mintools !pkg.linux.notools>, libudev-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libunwind-dev [amd64 arm64 armel armhf hppa i386 mips mips64 mips64el mipsel powerpc ppc64 ppc64el sh4] <!nopython !pkg.linux.mintools !pkg.linux.notools>, libwrap0-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, libzstd-dev [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, lz4 [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.quick>, openssl [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.quick>, pahole [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.quick>, python3-dev:any [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, python3-docutils [amd64 arm64 armhf i386 linux-any x32] <!pkg.linux.mintools !pkg.linux.notools>, python3-setuptools [alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64] <!nopython !pkg.linux.mintools !pkg.linux.notools>, rsync [linux-any] <!pkg.linux.notools>, rust-src (>= 1.78.0) [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.norust>, rustc:native (>= 1.78.0) [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.norust>, xz-utils [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.quick>, zlib1g-dev [linux-any] <!pkg.linux.mintools !pkg.linux.notools>, zstd [amd64 arm64] <!pkg.linux.nokernel !pkg.linux.quick>
+Build-Depends-Indep: cpio <!nodoc !pkg.linux.quick> <!pkg.linux.nokernel>, dvipng <!nodoc !pkg.linux.quick>, graphviz <!nodoc !pkg.linux.quick>, patchutils <!pkg.linux.nosource !pkg.linux.quick>, python3-sphinx <!nodoc !pkg.linux.quick>, python3-sphinx-rtd-theme <!nodoc !pkg.linux.quick>, python3-yaml <!nodoc !pkg.linux.quick>, rsync, sphinx-common <!nodoc !pkg.linux.quick>, texlive-latex-base <!nodoc !pkg.linux.quick>, texlive-latex-extra <!nodoc !pkg.linux.quick>, xz-utils <!pkg.linux.nosource !pkg.linux.quick>
+Rules-Requires-Root: no
+Homepage: https://www.kernel.org/
+Vcs-Browser: https://salsa.debian.org/kernel-team/linux
+Vcs-Git: https://salsa.debian.org/kernel-team/linux.git
+
+Package: bpftool
+Architecture: linux-any
+Section: devel
+Build-Profiles: <!pkg.linux.mintools !pkg.linux.notools>
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Inspection and simple manipulation of BPF programs and maps
+ The bpftool command allows for inspection and simple modification of
+ Berkeley Packet Filter (BPF) objects on the system.
+
+Package: hyperv-daemons
+Architecture: amd64 arm64 i386 x32
+Section: admin
+Build-Profiles: <!pkg.linux.mintools !pkg.linux.notools>
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Support daemons for Linux running on Hyper-V
+ Suite of daemons for Linux guests running on Hyper-V.
+ .
+ hv_kvp_daemon provides the key-value pair (KVP) service, allowing the host
+ to get and set the IP networking configuration of the guest.  (This
+ requires helper scripts which are not currently included.)
+ .
+ hv_vss_daemon provides the volume shadow copy service (VSS), allowing the
+ host to freeze the guest filesystems while taking a snapshot.
+ .
+ ${hyperv-daemons:Arch-Description}
+
+Package: intel-sdsi
+Architecture: amd64
+Section: admin
+Build-Profiles: <!pkg.linux.mintools !pkg.linux.notools>
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Intel On Demand (SDSi) provisioning tool
+ intel_sdsi is a tool for key certificate and activation payload
+ provisioning on Intel Xeon family processors with support for Intel On
+ Demand (formerly known as Software Defined Silicon or SDSi).
+ .
+ intel_sdsi allows the configuration of additional CPU features through a
+ license activation process.
+
+Package: libcpupower-dev
+Architecture: linux-any
+Section: libdevel
+Build-Profiles: <!pkg.linux.mintools !pkg.linux.notools>
+Provides: libcpufreq-dev
+Depends: libcpupower1 (= ${binary:Version}), ${misc:Depends}
+Replaces: libcpufreq-dev
+Conflicts: libcpufreq-dev
+Description: CPU frequency and voltage scaling tools for Linux (development files)
+ libcpupower is a library for inspecting and controlling cpufreq and
+ cpuidle tunables.
+ .
+ This package is needed to compile programs against libcpupower.
+
+Package: libcpupower1
+Architecture: linux-any
+Section: libs
+Build-Profiles: <!pkg.linux.mintools !pkg.linux.notools>
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: CPU frequency and voltage scaling tools for Linux (libraries)
+ libcpupower is a library for inspecting and controlling cpufreq and
+ cpuidle tunables.
+ .
+ This package contains the shared library.
+
+Package: linux-base-7.3+unreleased-cloud-amd64
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: ${misc:Depends}
+Description: Linux 7.3.9 for x86-64 cloud (base files)
+ This package contains files for Linux 7.3.9 on cloud platforms including
+ Amazon EC2, Microsoft Azure, and Google Compute Engine that are used for
+ both installing the kernel and building additional modules.
+
+Package: linux-base-7.3+unreleased-cloud-arm64
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: ${misc:Depends}
+Description: Linux 7.3.9 for arm64 cloud (base files)
+ This package contains files for Linux 7.3.9 on cloud platforms supporting
+ arm64 virtual machines that are used for both installing the kernel and
+ building additional modules.
+
+Package: linux-base-cloud-amd64
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nometa !pkg.linux.quick>
+Depends: linux-base-7.3+unreleased-cloud-amd64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux for x86-64 cloud (dummy package)
+ This empty package is used to keep the installed versions of
+ linux-headers-x86-64 cloud and linux-image-x86-64 cloud synchronised.
+
+Package: linux-base-cloud-arm64
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nometa !pkg.linux.quick>
+Depends: linux-base-7.3+unreleased-cloud-arm64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux for arm64 cloud (dummy package)
+ This empty package is used to keep the installed versions of
+ linux-headers-arm64 cloud and linux-image-arm64 cloud synchronised.
+
+Package: linux-binary-7.3+unreleased-cloud-amd64
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: linux-base-7.3+unreleased-cloud-amd64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux 7.3.9 for x86-64 cloud (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on cloud platforms
+ including Amazon EC2, Microsoft Azure, and Google Compute Engine.
+ .
+ This does not provide a complete kernel installation.  You should normally
+ install linux-image-7.3+unreleased-cloud-amd64.
+
+Package: linux-binary-7.3+unreleased-cloud-arm64
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: linux-base-7.3+unreleased-cloud-arm64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux 7.3.9 for arm64 cloud (kernel image)
+ This package contains the kernel image for Linux 7.3.9 on cloud platforms
+ supporting arm64 virtual machines.
+ .
+ This does not provide a complete kernel installation.  You should normally
+ install linux-image-7.3+unreleased-cloud-arm64.
+
+Package: linux-config-7.3
+Architecture: linux-any
+Build-Profiles: <!pkg.linux.nosource>
+Depends: ${misc:Depends}
+Recommends: linux-source-7.3
+Multi-Arch: same
+Description: Debian kernel configurations for Linux 7.3
+ This package contains the configuration files used to build the official
+ Debian kernel files, but without references to Debian's signing
+ certificates.
+ .
+ These can be used as a basis for configuring custom kernels.
+
+Package: linux-cpupower
+Architecture: linux-any
+Section: admin
+Build-Profiles: <!pkg.linux.mintools !pkg.linux.notools>
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: CPU power management tools for Linux
+ The cpupower command allows inspection and control of cpufreq and cpuidle
+ tunables for hardware that supports these features.  It replaces
+ "cpufreq-info" and "cpufreq-set" in cpufrequtils.
+ .
+ ${cpupower:Arch-Description}
+
+Package: linux-doc
+Architecture: all
+Section: doc
+Build-Profiles: <!nodoc !pkg.linux.nometa !pkg.linux.quick>
+Depends: linux-doc-7.3 (= ${binary:Version}), ${misc:Depends}
+Description: Linux kernel specific documentation (meta-package)
+ This package depends on the package containing the documentation for the
+ latest Linux kernel.
+
+Package: linux-doc-7.3
+Architecture: all
+Section: doc
+Build-Profiles: <!nodoc !pkg.linux.quick>
+Built-Using: ${sphinxdoc:Built-Using}
+Depends: ${misc:Depends}, ${sphinxdoc:Depends}
+Multi-Arch: foreign
+Description: Linux kernel specific documentation for version 7.3
+ This package provides the various README files and HTML documentation for
+ the Linux kernel version 7.3.  Plenty of information, including the
+ descriptions of various kernel subsystems, filesystems, driver-specific
+ notes and the like.  An index to the documentation is installed as
+ /usr/share/doc/linux-doc-7.3/html/index.html.
+
+Package: linux-headers-7.3+unreleased-cloud-amd64
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: gcc-16-for-host, linux-base (>= 4.12~), linux-base-7.3+unreleased-cloud-amd64 (= ${binary:Version}), linux-headers-7.3+unreleased-common (= ${source:Version}), linux-kbuild-7.3+unreleased, ${misc:Depends}
+Description: Linux 7.3.9 for x86-64 cloud (module development)
+ This package provides the architecture-specific kernel header files for
+ Linux kernel 7.3+unreleased-cloud-amd64, generally used for building
+ out-of-tree kernel modules.  These files are going to be installed into
+ /usr/src/linux-headers-7.3+unreleased-cloud-amd64, and can be used for
+ building modules that load into the kernel provided by the
+ linux-image-7.3+unreleased-cloud-amd64 package.
+
+Package: linux-headers-7.3+unreleased-cloud-arm64
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: gcc-16-for-host, linux-base (>= 4.12~), linux-base-7.3+unreleased-cloud-arm64 (= ${binary:Version}), linux-headers-7.3+unreleased-common (= ${source:Version}), linux-kbuild-7.3+unreleased, ${misc:Depends}
+Description: Linux 7.3.9 for arm64 cloud (module development)
+ This package provides the architecture-specific kernel header files for
+ Linux kernel 7.3+unreleased-cloud-arm64, generally used for building
+ out-of-tree kernel modules.  These files are going to be installed into
+ /usr/src/linux-headers-7.3+unreleased-cloud-arm64, and can be used for
+ building modules that load into the kernel provided by the
+ linux-image-7.3+unreleased-cloud-arm64 package.
+
+Package: linux-headers-7.3+unreleased-common
+Architecture: all
+Build-Profiles: <!pkg.linux.nokernel>
+Depends: ${misc:Depends}
+Multi-Arch: foreign
+Description: Common header files for Linux 7.3+unreleased
+ This package provides the common kernel header files for Linux kernel
+ version 7.3+unreleased, generally used for building out-of-tree kernel
+ modules.  These files are going to be installed into
+ /usr/src/linux-headers-7.3+unreleased-common.
+ .
+ To obtain a complete set of headers you also need to install the
+ linux-headers-7.3+unreleased-(flavour) package, matching the flavour of
+ the kernel you intend the build for.
+
+Package: linux-headers-cloud-amd64
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nometa !pkg.linux.quick>
+Depends: linux-base-cloud-amd64 (= ${binary:Version}), linux-headers-7.3+unreleased-cloud-amd64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux for x86-64 cloud (module development meta-package)
+ This package depends on the architecture-specific header files for the
+ latest Linux kernel cloud-amd64 configuration.
+
+Package: linux-headers-cloud-arm64
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nometa !pkg.linux.quick>
+Depends: linux-base-cloud-arm64 (= ${binary:Version}), linux-headers-7.3+unreleased-cloud-arm64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux for arm64 cloud (module development meta-package)
+ This package depends on the architecture-specific header files for the
+ latest Linux kernel cloud-arm64 configuration.
+
+Package: linux-image-7.3+unreleased-cloud-amd64
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: linux-base-7.3+unreleased-cloud-amd64 (= ${binary:Version}), linux-binary-7.3+unreleased-cloud-amd64 (= ${binary:Version}), linux-modules-7.3+unreleased-cloud-amd64 (= ${binary:Version}), ${misc:Depends}
+Recommends: apparmor [amd64]
+Suggests: debian-kernel-handbook, firmware-linux-free, grub-pc [amd64] | grub-efi-amd64 [amd64] | extlinux [amd64], linux-doc-7.3
+Breaks: fwupdate (<< 12-7) [amd64], wireless-regdb (<< 2019.06.03-1~) [amd64]
+Description: Linux 7.3.9 for x86-64 cloud
+ The Linux kernel 7.3.9 and modules for use on cloud platforms including
+ Amazon EC2, Microsoft Azure, and Google Compute Engine.
+
+Package: linux-image-7.3+unreleased-cloud-amd64-dbg
+Architecture: amd64
+Section: debug
+Priority: optional
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nokerneldbg !pkg.linux.quick>
+Depends: linux-base-7.3+unreleased-cloud-amd64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux 7.3.9 for x86-64 cloud (debug symbols)
+ This package provides the detached debug symbols for the Linux kernel and
+ modules in linux-image-7.3+unreleased-cloud-amd64.
+
+Package: linux-image-7.3+unreleased-cloud-arm64
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: linux-base-7.3+unreleased-cloud-arm64 (= ${binary:Version}), linux-binary-7.3+unreleased-cloud-arm64 (= ${binary:Version}), linux-modules-7.3+unreleased-cloud-arm64 (= ${binary:Version}), ${misc:Depends}
+Recommends: apparmor [arm64]
+Suggests: debian-kernel-handbook, firmware-linux-free, linux-doc-7.3
+Breaks: flash-kernel (<< 3.110~) [arm64], fwupdate (<< 12-7) [arm64], reform-tools (<< 1.83~) [arm64], u-boot-efi-dtb (<< 5~) [arm64], wireless-regdb (<< 2019.06.03-1~) [arm64]
+Description: Linux 7.3.9 for arm64 cloud
+ The Linux kernel 7.3.9 and modules for use on cloud platforms supporting
+ arm64 virtual machines.
+
+Package: linux-image-7.3+unreleased-cloud-arm64-dbg
+Architecture: arm64
+Section: debug
+Priority: optional
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nokerneldbg !pkg.linux.quick>
+Depends: linux-base-7.3+unreleased-cloud-arm64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux 7.3.9 for arm64 cloud (debug symbols)
+ This package provides the detached debug symbols for the Linux kernel and
+ modules in linux-image-7.3+unreleased-cloud-arm64.
+
+Package: linux-image-cloud-amd64
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nometa !pkg.linux.quick>
+Provides: linux-latest-modules-7.3+unreleased-cloud-amd64, virtualbox-guest-modules [amd64], wireguard-modules (= 1.0.0)
+Depends: linux-base-cloud-amd64 (= ${binary:Version}), linux-image-7.3+unreleased-cloud-amd64 (= ${binary:Version}), linux-modules-cloud-amd64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux for x86-64 cloud (meta-package)
+ This package depends on the latest Linux kernel and modules for use on
+ cloud platforms including Amazon EC2, Microsoft Azure, and Google Compute
+ Engine.
+
+Package: linux-image-cloud-amd64-dbg
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nokerneldbg !pkg.linux.nometa !pkg.linux.quick>
+Provides: linux-latest-image-dbg
+Depends: linux-base-cloud-amd64 (= ${binary:Version}), linux-image-7.3+unreleased-cloud-amd64-dbg (= ${binary:Version}), ${misc:Depends}
+Description: Linux for x86-64 cloud (debug symbols meta-package)
+ This package depends on the detached debugging symbols for the latest
+ Linux kernel cloud-amd64 configuration.
+
+Package: linux-image-cloud-arm64
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nometa !pkg.linux.quick>
+Provides: linux-latest-modules-7.3+unreleased-cloud-arm64, virtualbox-guest-modules [amd64], wireguard-modules (= 1.0.0)
+Depends: linux-base-cloud-arm64 (= ${binary:Version}), linux-image-7.3+unreleased-cloud-arm64 (= ${binary:Version}), linux-modules-cloud-arm64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux for arm64 cloud (meta-package)
+ This package depends on the latest Linux kernel and modules for use on
+ cloud platforms supporting arm64 virtual machines.
+
+Package: linux-image-cloud-arm64-dbg
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nokerneldbg !pkg.linux.nometa !pkg.linux.quick>
+Provides: linux-latest-image-dbg
+Depends: linux-base-cloud-arm64 (= ${binary:Version}), linux-image-7.3+unreleased-cloud-arm64-dbg (= ${binary:Version}), ${misc:Depends}
+Description: Linux for arm64 cloud (debug symbols meta-package)
+ This package depends on the detached debugging symbols for the latest
+ Linux kernel cloud-arm64 configuration.
+
+Package: linux-kbuild-7.3+unreleased
+Architecture: linux-any
+Build-Profiles: <!pkg.linux.notools>
+Depends: pahole, ${misc:Depends}, ${python3:Depends}, ${shlibs:Depends}
+Multi-Arch: foreign
+Description: Kbuild infrastructure for Linux 7.3+unreleased
+ This package provides the kbuild infrastructure for the headers packages
+ for Linux kernel version 7.3.
+
+Package: linux-libc-dev
+Architecture: all
+Section: devel
+Depends: ${misc:Depends}
+Multi-Arch: foreign
+Description: Linux support headers for userspace development
+ This package provides userspaces headers from the Linux kernel.  These
+ files are going to be installed into /usr/include, and are used by the
+ installed headers for GNU libc and other system libraries.
+
+Package: linux-libc-dev-amd64-cross
+Architecture: all
+Section: devel
+Build-Profiles: <!pkg.linux.quick>
+Depends: linux-libc-dev (= ${binary:Version}), ${misc:Depends}
+Multi-Arch: foreign
+Description: Linux support headers for userspace development (for cross-compiling)
+ This package provides userspaces headers from the Linux kernel.  These
+ files are used by the installed headers for GNU libc and other system
+ libraries.
+
+Package: linux-libc-dev-arm64-cross
+Architecture: all
+Section: devel
+Build-Profiles: <!pkg.linux.quick>
+Depends: linux-libc-dev (= ${binary:Version}), ${misc:Depends}
+Multi-Arch: foreign
+Description: Linux support headers for userspace development (for cross-compiling)
+ This package provides userspaces headers from the Linux kernel.  These
+ files are used by the installed headers for GNU libc and other system
+ libraries.
+
+Package: linux-misc-tools
+Architecture: linux-any
+Section: admin
+Build-Profiles: <!pkg.linux.mintools !pkg.linux.notools>
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: miscellaneous tools from the Linux source tree
+ This package provides the commands:
+ .
+ * bootconfig: Manipulate boot config blobs in initramfs images * ihex2fw:
+ Convert object files from Intel hex format to binary format * thermometer:
+ Create profile of thermal zones * tmon: Monitor and test thermal
+ management
+
+Package: linux-modules-7.3+unreleased-cloud-amd64
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: kmod, linux-base-7.3+unreleased-cloud-amd64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux 7.3.9 for x86-64 cloud (modules)
+ This contains the kernel modules for Linux 7.3.9 on cloud platforms
+ including Amazon EC2, Microsoft Azure, and Google Compute Engine.
+ .
+ This does not provide a complete kernel installation.  You should normally
+ install linux-image-7.3+unreleased-cloud-amd64.
+
+Package: linux-modules-7.3+unreleased-cloud-arm64
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.quick>
+Depends: kmod, linux-base-7.3+unreleased-cloud-arm64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux 7.3.9 for arm64 cloud (modules)
+ This contains the kernel modules for Linux 7.3.9 on cloud platforms
+ supporting arm64 virtual machines.
+ .
+ This does not provide a complete kernel installation.  You should normally
+ install linux-image-7.3+unreleased-cloud-arm64.
+
+Package: linux-modules-cloud-amd64
+Architecture: amd64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nometa !pkg.linux.quick>
+Depends: linux-base-cloud-amd64 (= ${binary:Version}), linux-modules-7.3+unreleased-cloud-amd64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux modules for x86-64 cloud (meta-package)
+ This package depends on the latest Linux modules for use on cloud
+ platforms including Amazon EC2, Microsoft Azure, and Google Compute
+ Engine.
+
+Package: linux-modules-cloud-arm64
+Architecture: arm64
+Build-Profiles: <!pkg.linux.nokernel !pkg.linux.nometa !pkg.linux.quick>
+Depends: linux-base-cloud-arm64 (= ${binary:Version}), linux-modules-7.3+unreleased-cloud-arm64 (= ${binary:Version}), ${misc:Depends}
+Description: Linux modules for arm64 cloud (meta-package)
+ This package depends on the latest Linux modules for use on cloud
+ platforms supporting arm64 virtual machines.
+
+Package: linux-perf
+Architecture: alpha amd64 arm64 armel armhf hppa i386 loong64 mips mips64 mips64el mips64r6 mips64r6el mipsel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mipsr6 mipsr6el powerpc ppc64 ppc64el riscv64 s390 s390x sh4 sparc sparc64
+Section: devel
+Build-Profiles: <!nopython !pkg.linux.mintools !pkg.linux.notools>
+Provides: linux-tools-7.3
+Depends: ${misc:Depends}, ${perl:Depends}, ${python3:Depends}, ${shlibs:Depends}
+Suggests: linux-doc-7.3
+Replaces: linux-tools-7.3
+Conflicts: linux-tools-7.3
+Description: Performance analysis tools for Linux
+ This package contains the 'perf' performance analysis tools for Linux.
+
+Package: linux-source
+Architecture: all
+Build-Profiles: <!pkg.linux.nometa !pkg.linux.nosource !pkg.linux.quick>
+Depends: linux-source-7.3 (= ${binary:Version}), ${misc:Depends}
+Description: Linux kernel source (meta-package)
+ This package depends on packages containing the sources of the latest
+ Linux kernel.
+
+Package: linux-source-7.3
+Architecture: all
+Section: kernel
+Build-Profiles: <!pkg.linux.nosource !pkg.linux.quick>
+Depends: binutils, xz-utils, ${misc:Depends}
+Recommends: bc, bison, build-essential, cpio, flex, kmod, libelf-dev, libssl-dev, linux-config-7.3, rsync
+Suggests: libncurses-dev | ncurses-dev, pkgconf, qtbase5-dev
+Multi-Arch: foreign
+Description: Linux kernel source for version 7.3 with Debian patches
+ This package provides source code for the Linux kernel version 7.3. This
+ source closely tracks official Linux kernel releases.  Debian's
+ modifications to that source consist of security fixes, bug fixes, and
+ features that have already been (or are believed to be) accepted by the
+ upstream maintainers.
+
+Package: rtla
+Architecture: amd64 arm64 armhf i386 x32
+Section: devel
+Build-Profiles: <!pkg.linux.mintools !pkg.linux.notools>
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Real-Time Linux Analysis tools
+ rtla provides a set of commands for analysing the real-time properties of
+ Linux.  rtla uses kernel tracing capabilities to provide precise
+ information about the properties and root causes of unexpected results.
+
+Package: usbip
+Architecture: linux-any
+Section: admin
+Build-Profiles: <!pkg.linux.mintools !pkg.linux.notools>
+Depends: usb.ids, ${misc:Depends}, ${shlibs:Depends}
+Description: USB device sharing system over IP network
+ USB/IP is a system for sharing USB devices over the network.
+ .
+ To share USB devices between computers with their full functionality,
+ USB/IP encapsulates "USB requests" into IP packets and transmits them
+ between computers.
+ .
+ Original USB device drivers and applications can be used for remote USB
+ devices without any modification of them.  A computer can use remote USB
+ devices as if they were directly attached.
+ .
+ Currently USB/IP provides no access control or encryption.  It should only
+ be used in trusted environments.
+ .
+ This package provides the server component 'usbipd' and the client tool
+ 'usbip'.
+

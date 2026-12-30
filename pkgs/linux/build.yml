@@ -1,0 +1,3 @@
+pkg_type: debian-kernel
+build_profiles: [nocheck, nodoc, nopython, noudeb, pkg.linux.nokerneldbg, pkg.linux.nokerneldbginfo, pkg.linux.norust, pkg.linux.nosource, pkg.linux.notools]
+build_options: [nocheck, terse]

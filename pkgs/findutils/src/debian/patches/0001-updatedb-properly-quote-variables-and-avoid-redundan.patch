@@ -1,0 +1,57 @@
+From 722c98ed390f645606acb173f1664154d5e108c7 Mon Sep 17 00:00:00 2001
+From: Bernhard Voelker <mail@bernhard-voelker.de>
+Date: Sun, 26 Apr 2026 22:24:39 +0200
+Subject: [PATCH] updatedb: properly quote variables and avoid redundant eval
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+* locate/updatedb.sh (checkbinary): Remove 'eval' before echo which serves
+no purpose here, but instead open an attack surface if the given binary
+contains dangerously crafted content.
+Add proper quotes in the caller loop as well.
+* NEWS: Mention the fix.
+
+Reported by Michał Majchrowicz <mmajchrowicz@afine.com>.
+---
+ NEWS               | 3 +++
+ locate/updatedb.sh | 6 +++---
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+--- a/NEWS
++++ b/NEWS
+@@ -1,7 +1,10 @@
+ GNU findutils NEWS - User visible changes.      -*- outline -*- (allout)
+ 
++  'updatedb.sh' now properly handles the variables for the 'find' and 'frcode'
++  utilities, and hence avoids command injection.
++
+ * Noteworthy changes in release 4.10.0 (2024-06-01) [stable]
+ 
+ ** Bug Fixes
+ 
+   Find now defaults to optimization level 1 rather than 2 and the
+--- a/locate/updatedb.sh
++++ b/locate/updatedb.sh
+@@ -240,18 +240,18 @@ make_tempdir () {
+ 
+ checkbinary () {
+     if test -x "$1" ; then
+ 	: ok
+     else
+-      eval echo "updatedb needs to be able to execute $1, but cannot." >&2
++      echo "updatedb needs to be able to execute '$1', but cannot." >&2
+       exit 1
+     fi
+ }
+ 
+-for binary in $find $frcode
++for binary in "$find" "$frcode"
+ do
+-  checkbinary $binary
++  checkbinary "$binary"
+ done
+ 
+ 
+ : ${PRUNEFS="
+ 9P

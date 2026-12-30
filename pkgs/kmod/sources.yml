@@ -1,0 +1,6 @@
+sources:
+  - name: "kmod_34.2.orig.tar.xz"
+    hash: "012d16e2099115486d8aa9f2c2a23d058d3d0cad83113a60512647d25d3869e8"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/k/kmod/kmod_34.2.orig.tar.xz"
+      - "https://snapshot.debian.org/file/8ff9bf7518ecb95e1d35a1fef94346924416e30d/kmod_34.2.orig.tar.xz"

@@ -1,0 +1,6 @@
+sources:
+  - name: "findutils_4.10.0.orig.tar.xz"
+    hash: "1387e0b67ff247d2abde998f90dfbf70c1491391a59ddfecb8ae698789f0a4f5"
+    urls:
+      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/f/findutils/findutils_4.10.0.orig.tar.xz"
+      - "https://snapshot.debian.org/file/aa0646445da9aba2ab7823d7298f3a9a40a6b6ad/findutils_4.10.0.orig.tar.xz"

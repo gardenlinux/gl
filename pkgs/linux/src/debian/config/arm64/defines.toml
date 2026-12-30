@@ -1,0 +1,25 @@
+[[flavour]]
+name = 'cloud-arm64'
+[flavour.build]
+config = ['config.cloud']
+[flavour.description]
+hardware = 'arm64 cloud'
+hardware_long = 'cloud platforms supporting arm64 virtual machines'
+
+[[featureset]]
+name = 'none'
+
+[build]
+compiler_gnutype_compat = 'arm-linux-gnueabihf'
+enable_dtb = true
+enable_rust = true
+enable_signed = false
+kernel_file = 'arch/arm64/boot/Image'
+kernel_stem = 'vmlinuz'
+
+[relations.image]
+breaks = [
+  'u-boot-efi-dtb (<< 5~)',
+  'reform-tools (<< 1.83~)',
+  'flash-kernel (<< 3.110~)',
+]

@@ -924,6 +924,110 @@ func TestStampChangelog_WriteFails(t *testing.T) {
 	require.ErrorContains(t, err, "cannot write changelog")
 }
 
+// failingEnv records like recordingEnv, but one of the programs fails.
+type failingEnv struct {
+	recordingEnv
+
+	failingBin string
+}
+
+func (e *failingEnv) Exec(ctx context.Context, opts *cmd.Opts, commands ...[]string) error {
+	err := e.recordingEnv.Exec(ctx, opts, commands...)
+	if commands[0][0] == e.failingBin {
+		err = &cmd.ExitError{
+			Command:    commands[0],
+			ExitStatus: 1,
+		}
+	}
+
+	return err
+}
+
+func TestRegenerateControl_Kernel(t *testing.T) {
+	t.Parallel()
+	pkgDir := writePkgWithControl(t, t.TempDir(), "linux", "pkg_type: debian-kernel\n", "bc")
+	env := &recordingEnv{}
+
+	require.NoError(t, testPackage(nil, "linux", resolverArch).regenerateControl(testCtx(t), env, "linux", pkgDir))
+	require.Equal(t, [][]string{
+		{"/usr/bin/make", "-f", "debian/rules", "debian/control-real"},
+		{"/usr/bin/diff", "--unified", "-", "debian/control"},
+	}, env.commands)
+	for _, opts := range env.execOpts {
+		require.Equal(t, "/build/linux", opts.Dir)
+		require.Equal(t, 1000, *opts.UID)
+		require.Equal(t, 1000, *opts.GID)
+		require.Equal(t, []string{"HOME=/home/dev", "LOGNAME=dev", "USER=dev"}, opts.Env)
+	}
+
+	require.Nil(t, env.execOpts[0].Stdin)
+	compared, err := io.ReadAll(env.execOpts[1].Stdin)
+	require.NoError(t, err)
+	require.Equal(t, "Source: linux\nBuild-Depends: bc\n", string(compared), "the control file that gl has read the package names from")
+}
+
+func TestRegenerateControl_OtherPackages(t *testing.T) {
+	t.Parallel()
+	for _, buildYML := range []string{"", "build_profiles: [nocheck]\n", "pkg_type: debian\n"} {
+		pkgDir := writePkgWithControl(t, t.TempDir(), "p", buildYML, "")
+		env := &recordingEnv{}
+
+		require.NoError(t, testPackage(nil, "p", resolverArch).regenerateControl(testCtx(t), env, "p", pkgDir))
+		require.Empty(t, env.commands, "build.yml: %q", buildYML)
+	}
+}
+
+func TestRegenerateControl_Fails(t *testing.T) {
+	t.Parallel()
+	for name, tc := range map[string]struct {
+		buildYML    string
+		removedFile string
+		failingBin  string
+		err         string
+	}{
+		"missing build.yml": {
+			removedFile: "build.yml",
+			err:         "cannot read build.yml",
+		},
+		"malformed build.yml": {
+			buildYML: "[",
+			err:      "cannot parse build.yml",
+		},
+		"unknown type": {
+			buildYML: "pkg_type: rpm\n",
+			err:      `invalid pkg_type: expected debian or debian-kernel, got "rpm"`,
+		},
+		"generator fails": {
+			buildYML:   "pkg_type: debian-kernel\n",
+			failingBin: "/usr/bin/make",
+			err:        `"/usr/bin/make" failed: exit status 1`,
+		},
+		"missing control": {
+			buildYML:    "pkg_type: debian-kernel\n",
+			removedFile: "src/debian/control",
+			err:         "cannot read control",
+		},
+		"outdated control": {
+			buildYML:   "pkg_type: debian-kernel\n",
+			failingBin: "/usr/bin/diff",
+			err:        `control in the package definition differs from the regenerated one: "/usr/bin/diff" failed: exit status 1`,
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			pkgDir := writePkgWithControl(t, t.TempDir(), "p", tc.buildYML, "")
+			if tc.removedFile != "" {
+				require.NoError(t, os.Remove(filepath.Join(pkgDir, tc.removedFile)))
+			}
+
+			err := testPackage(nil, "p", resolverArch).regenerateControl(testCtx(t), &failingEnv{
+				failingBin: tc.failingBin,
+			}, "p", pkgDir)
+			require.ErrorContains(t, err, tc.err)
+		})
+	}
+}
+
 // seedDeb stores raw bytes as a "deb" blob in the store and returns its hash.
 func seedDeb(t *testing.T, store cas.CAS, content []byte) string {
 	t.Helper()

@@ -1,0 +1,6 @@
+sources:
+  - name: "linux_7.3.9.orig.tar.xz"
+    hash: "785599c743d3b6b5a98d8bb84bc662eac2374535061e2c1fd8b609e4913c9c5d"
+    urls:
+      - "https://deb.debian.org/debian/pool/main/l/linux/linux_7.3.9.orig.tar.xz"
+      - "https://snapshot.debian.org/file/eb43801ab0b0dd793fdebd3f68218956a4ffcbec/linux_7.3.9.orig.tar.xz"

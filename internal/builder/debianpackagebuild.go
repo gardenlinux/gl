@@ -121,6 +121,11 @@ func (p *debianPackageBuild) Build(ctx context.Context, store cas.CAS, inputs ar
 		return artifact.Manifest{}, fmt.Errorf("cannot stamp changelog: %w", err)
 	}
 
+	err = p.regenerateControl(ctx, container, p.name, pkgDir)
+	if err != nil {
+		return artifact.Manifest{}, fmt.Errorf("cannot regenerate control: %w", err)
+	}
+
 	var debs []string
 	debs, err = p.buildBinaryPackages(ctx, rootfsDir, container, p.name, pkgDir)
 	if err != nil {
@@ -617,6 +622,56 @@ func (*debianPackageBuild) sourceHash(pkgDir string) (string, error) {
 	parts = append(parts, overlayHash)
 
 	return contenthash.Combine(parts...), nil
+}
+
+func (*debianPackageBuild) regenerateControl(ctx context.Context, env execenv.ExecEnv, sourcePkg, pkgDir string) error {
+	rawBuild, err := os.ReadFile(filepath.Join(pkgDir, "build.yml"))
+	if err != nil {
+		return fmt.Errorf("cannot read build.yml: %w", err)
+	}
+
+	var build struct {
+		PkgType string `yaml:"pkg_type"`
+	}
+	err = yaml.Unmarshal(rawBuild, &build)
+	if err != nil {
+		return fmt.Errorf("cannot parse build.yml: %w", err)
+	}
+
+	if build.PkgType == "" || build.PkgType == "debian" {
+		return nil
+	}
+	if build.PkgType != "debian-kernel" {
+		return fmt.Errorf("invalid build.yml: invalid pkg_type: expected debian or debian-kernel, got %q", build.PkgType)
+	}
+
+	log.Debug(ctx, "Regenerating control")
+	makeOpts := cmd.Opts{
+		Dir:    "/build/" + sourcePkg,
+		UID:    new(1000),
+		GID:    new(1000),
+		Env:    []string{"HOME=/home/dev", "LOGNAME=dev", "USER=dev"},
+		Stdout: os.Stdout,
+	}
+	err = cmd.Exec(ctx, env, &makeOpts, "/usr/bin/make", "-f", "debian/rules", "debian/control-real")
+	if err != nil {
+		return err
+	}
+
+	var control []byte
+	control, err = os.ReadFile(filepath.Join(pkgDir, "src/debian/control"))
+	if err != nil {
+		return fmt.Errorf("cannot read control: %w", err)
+	}
+
+	diffOpts := makeOpts
+	diffOpts.Stdin = bytes.NewReader(control)
+	err = cmd.Exec(ctx, env, &diffOpts, "/usr/bin/diff", "--unified", "-", "debian/control")
+	if err != nil {
+		return fmt.Errorf("control in the package definition differs from the regenerated one: %w", err)
+	}
+
+	return nil
 }
 
 func (p *debianPackageBuild) buildBinaryPackages(ctx context.Context, dir string, env execenv.ExecEnv, sourcePkg, pkgDir string,
