@@ -2,11 +2,11 @@ sources:
   - name: "zlib_1.3.dfsg+really1.3.2.orig.tar.gz"
     hash: "7b6903eb019983987b7112eccf90f1703f1c6c0e0cede36564bf611d19ca579d"
     urls:
-      - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/z/zlib/zlib_1.3.dfsg+really1.3.2.orig.tar.gz"
+      - "https://deb.debian.org/debian/pool/main/z/zlib/zlib_1.3.dfsg+really1.3.2.orig.tar.gz"
       - "https://snapshot.debian.org/file/4db0dac92273fb295e6064d9be076e124f6c71bd/zlib_1.3.dfsg+really1.3.2.orig.tar.gz"
 packaging:
-  name: "zlib_1.3.dfsg+really1.3.2-3.debian.tar.xz"
-  hash: "48f7309bccf9c81e9f68a7e22cf06e08a1f70b275535b953632fccb525c5439e"
+  name: "zlib_1.3.dfsg+really1.3.2-4.debian.tar.xz"
+  hash: "ee9db06d87b2d810b9edd8485b8b39433b18eb30d93f9e1d40fe8dbd40eda7a1"
   urls:
-    - "https://snapshot.debian.org/archive/debian/20260611T120000Z/pool/main/z/zlib/zlib_1.3.dfsg+really1.3.2-3.debian.tar.xz"
-    - "https://snapshot.debian.org/file/c9104e0ed6c887b6e79da74312ad55c4c4f50023/zlib_1.3.dfsg+really1.3.2-3.debian.tar.xz"
+    - "https://deb.debian.org/debian/pool/main/z/zlib/zlib_1.3.dfsg+really1.3.2-4.debian.tar.xz"
+    - "https://snapshot.debian.org/file/00655a512f6bee30dc3a8ede9a827f693c5cb33c/zlib_1.3.dfsg+really1.3.2-4.debian.tar.xz"
